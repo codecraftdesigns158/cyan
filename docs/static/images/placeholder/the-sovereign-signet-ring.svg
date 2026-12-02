@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="100%" height="100%">
+  <defs>
+    <radialGradient id="deepPurpleGlow" cx="50%" cy="45%" r="65%">
+      <stop offset="0%" stop-color="#3B0A6B" stop-opacity="0.6"/>
+      <stop offset="50%" stop-color="#3B0A6B" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#050505" stop-opacity="1"/>
+    </radialGradient>
+    <filter id="cyanGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="6" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect width="600" height="600" fill="#050505"/>
+  <rect width="600" height="600" fill="url(#deepPurpleGlow)"/>
+
+  <!-- Geometry Framing in Deep Purple -->
+  <rect x="30" y="30" width="540" height="540" fill="none" stroke="#3B0A6B" stroke-width="1.5" opacity="0.6"/>
+  <!-- Corner Cyan Accents -->
+  <line x1="30" y1="30" x2="60" y2="30" stroke="#00E5FF" stroke-width="2"/>
+  <line x1="30" y1="30" x2="30" y2="60" stroke="#00E5FF" stroke-width="2"/>
+  <line x1="570" y1="570" x2="540" y2="570" stroke="#00E5FF" stroke-width="2"/>
+  <line x1="570" y1="570" x2="570" y2="540" stroke="#00E5FF" stroke-width="2"/>
+
+  <!-- Icon Artwork -->
+  
+        <!-- Ring Silhouette -->
+        <circle cx="300" cy="300" r="110" stroke="#3B0A6B" stroke-width="14" fill="none" opacity="0.9"/>
+        <circle cx="300" cy="300" r="102" stroke="#00E5FF" stroke-width="2" fill="none" opacity="0.85"/>
+        <path d="M 285 180 L 315 180 L 325 210 L 275 210 Z" fill="#3B0A6B"/>
+        <!-- Gemstone Glowing Cyan -->
+        <polygon points="300,150 325,180 300,205 275,180" fill="#00E5FF" stroke="#ffffff" stroke-width="2" filter="url(#cyanGlow)"/>
+        <line x1="275" y1="180" x2="325" y2="180" stroke="#ffffff" stroke-width="1.5" opacity="0.9"/>
+        
+
+  <!-- Typography Labels -->
+  <text x="300" y="480" text-anchor="middle" font-family="'Cormorant Garamond', 'Times New Roman', serif" font-size="24" font-weight="400" fill="#ffffff" letter-spacing="3">THE SOVEREIGN SIGNET</text>
+  <text x="300" y="510" text-anchor="middle" font-family="'Inter', sans-serif" font-size="11" font-weight="400" fill="#00E5FF" letter-spacing="4">SOLID VERMEIL & TOPAZ</text>
+  <text x="300" y="530" text-anchor="middle" font-family="'Inter', sans-serif" font-size="9" font-weight="300" fill="#e0e0e0" opacity="0.5" letter-spacing="3">CYAN ATELIER · #050505 / #3B0A6B / #00E5FF</text>
+</svg>

@@ -1,0 +1,973 @@
+ 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>cyan · A Deeper Kind of Beauty · Demi-Fine Jewelry</title>
+  <meta name="description" content="cyan — demi-fine jewelry brand. A deeper kind of beauty.">
+  
+  <!-- Favicon using brand cyan & purple -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23050505'/><circle cx='50' cy='50' r='42' stroke='%233B0A6B' stroke-width='4' fill='none'/><text x='50' y='65' font-family='serif' font-size='44' fill='%2300E5FF' text-anchor='middle'>c</text></svg>">
+
+  <!-- Google Fonts Preconnect and Links for Cormorant Garamond & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Cormorant:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Core Stylesheet -->
+  <link rel="stylesheet" href="./static/css/main.css">
+  <link rel="stylesheet" href="./static/css/butterfly.css?v=natural_scroll_v1">
+  
+</head>
+<body class="">
+
+  <!-- Navigation Header -->
+  <header class="site-header">
+    <div class="nav-inner">
+      <!-- Left: Exact Wordmark "cyan" in Cormorant Garamond (#00E5FF) -->
+      <a href="./index.html" class="nav-logo">cyan</a>
+
+      <!-- Center: Navigation Links (HOME ABOUT EXPERIENCE JOURNAL CONTACT) -->
+      <nav class="nav-links">
+        <a href="./index.html" class="nav-link active">Home</a>
+        <a href="./about/index.html" class="nav-link ">About</a>
+        <a href="./shop/index.html" class="nav-link ">Experience</a>
+        <a href="./journal/index.html" class="nav-link ">Journal</a>
+        <a href="./contact/index.html" class="nav-link ">Contact</a>
+      </nav>
+
+      <!-- Right: Action Icons (Search, Account, Cart) in #00E5FF -->
+      <div class="nav-actions">
+        <!-- Search Trigger -->
+        <button type="button" class="nav-action-btn js-search-trigger" title="Search Collection" aria-label="Search">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+
+        <!-- Account / Sign In -->
+        
+          <a href="./login/index.html" class="nav-action-btn" title="Sign in" aria-label="Sign in">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+          </a>
+        
+
+        <!-- Cart Icon -->
+        <a href="./cart/index.html" class="nav-action-btn" title="Your Bag" aria-label="Cart">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span class="cart-icon-badge cart-count-badge" style="display: none;">
+            0
+          </span>
+        </a>
+
+        <!-- Mobile Menu Hamburger -->
+        <button type="button" class="mobile-menu-btn" aria-label="Open navigation menu">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <aside class="mobile-nav-drawer" aria-hidden="true">
+    <button class="mobile-drawer-close" aria-label="Close menu">&times;</button>
+    <div class="mobile-nav-links">
+      <a href="./index.html" class="mobile-nav-link">Home</a>
+      <a href="./about/index.html" class="mobile-nav-link">About</a>
+      <a href="./shop/index.html" class="mobile-nav-link">Experience</a>
+      <a href="./journal/index.html" class="mobile-nav-link">Journal</a>
+      <a href="./contact/index.html" class="mobile-nav-link">Contact</a>
+      <a href="./cart/index.html" class="mobile-nav-link">Shopping Bag (0)</a>
+      
+        <a href="./login/index.html" class="mobile-nav-link">Member Sign In</a>
+      
+    </div>
+    <div class="mobile-drawer-footer">
+      <p class="uppercase-track text-cyan">A Deeper Kind of Beauty</p>
+      <p style="font-size: 0.8rem; color: var(--off-white); opacity: 0.7; margin-top: 0.5rem;">Demi-fine jewelry atelier © 2026</p>
+    </div>
+  </aside>
+
+  <!-- Global Search Modal Overlay -->
+  <div class="search-modal-overlay" role="dialog" aria-modal="true">
+    <button class="search-modal-close" aria-label="Close search">&times;</button>
+    <div class="search-modal-box">
+      <span class="section-eyebrow">Search Cyan Archive</span>
+      <form action="./search/index.html" method="GET">
+        <input type="text" name="q" class="search-modal-input" placeholder="Type piece, stone, or keyword..." autocomplete="off">
+        <p style="margin-top: 1rem; font-size: 0.85rem; color: var(--off-white); opacity: 0.8;">
+          Suggested: <a href="./search/index.html?q=sapphire" class="text-cyan">Teal Sapphire</a> · <a href="./search/index.html?q=vermeil" class="text-cyan">18K Vermeil</a> · <a href="./search/index.html?q=signet" class="text-cyan">Signet</a> · <a href="./search/index.html?q=pearl" class="text-cyan">Baroque Pearl</a>
+        </p>
+      </form>
+    </div>
+  </div>
+
+  <!-- Django Notification Messages -->
+  
+
+  <!-- Main Content Block -->
+  <main id="main-content">
+    
+<!-- ─── PAGE 1: HERO VIEW ─── -->
+<section class="hero-section" id="hero-section">
+      <!-- REAL PHOTO BACKGROUND — the girl's face & flowers -->
+      <div class="hero-photo-bg">
+        <img src="./static/images/hero-bg.jpg" alt="cyan — A Deeper Kind of Beauty" />
+      </div>
+
+      <!-- Multi-layer overlay: dark left fade + purple glow + cyan accent -->
+      <div class="hero-overlay-dark"></div>
+      <div class="hero-overlay-purple"></div>
+      <div class="hero-overlay-bottom"></div>
+
+      <!-- Top-left small tag -->
+      <div class="hero-top-tag">
+        <span>A SPACE FOR</span>
+        <span>BOLDER PORTRAITS</span>
+      </div>
+
+      <!-- RIGHT side vertical labels -->
+      <div class="hero-right-meta">
+        <span class="hero-right-text">IDEAS</span>
+        <span class="hero-right-text">FERTILE</span>
+        <span class="hero-right-text">PLACES</span>
+        <span class="hero-right-text">BEAUTY</span>
+      </div>
+
+      <!-- MAIN HEADLINE -->
+      <div class="hero-content">
+        <span class="hero-sparkle">✦</span>
+        <h1 class="hero-headline">
+          <span class="hl-line-1">A Deeper</span>
+          <span class="hl-line-2"><em class="hl-accent">Kind</em> of</span>
+          <span class="hl-line-3">Beauty</span>
+        </h1>
+        <p class="hero-body-text">
+          ART, IDEAS AND PLACES<br>
+          THAT REVEAL MORE THAN<br>
+          WHAT MEETS THE EYE
+        </p>
+        <a href="./shop/index.html" class="btn-explore">
+          EXPLORE <span class="btn-explore-arrow">&rarr;</span>
+        </a>
+      </div>
+
+      <!-- Bottom-right: small image preview -->
+      <div class="hero-thumb-preview">
+        <img src="./static/images/hero-bg.jpg" alt="Preview" />
+        <div class="hero-thumb-dots">
+          <span class="thumb-dot active"></span>
+          <span class="thumb-dot"></span>
+          <span class="thumb-dot"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── PAGE 2: PENDANT MASTERPIECE SHOWCASE ─── -->
+    <section class="pendant-showcase-section" id="pendant-showcase-section" aria-label="Top Pick Reveal">
+      <div class="continuous-ambient-backdrop">
+        <div class="ambient-nebula-purple"></div>
+        <div class="ambient-nebula-cyan"></div>
+        <div class="ambient-bokeh-mist"></div>
+      </div>
+
+      <div class="pendant-reveal" id="pendant-reveal">
+        <div class="pendant-ambient-halo"></div>
+
+        <div class="pendant-content">
+          
+          <!-- Editorial Eyebrow -->
+          <div class="top-pick-badge">
+            <span class="top-pick-star">✦</span>
+            <span>ATELIER ARCHIVE · CROWN MASTERPIECE</span>
+            <span class="top-pick-star">✦</span>
+          </div>
+
+          <!-- The Pendant Showcase — black neck stand with pearl necklace -->
+          <div class="pendant-img-wrap" id="pendant-img-wrap">
+            <div class="pendant-celestial-orbit"></div>
+            <img src="./static/images/top-pick-pendant.jpg" alt="Lumière Baroque Pearl Choker" class="pendant-product-img" id="pendant-img" />
+            
+            <!-- Exact landing point on TOP OF THE BLACK NECK STAND -->
+            <div id="butterfly-land-target" class="butterfly-land-target"></div>
+          </div>
+
+          <!-- Product Details -->
+          <div class="pendant-info" id="pendant-info">
+            <p class="pendant-eyebrow">Sustainably Farmed Tahitian Baroque Pearls, 14K Gold Lock</p>
+            <h2 class="pendant-title">Lumière Baroque Pearl Choker</h2>
+            <p class="pendant-desc">
+              Sculpted with luminous baroque pearls gathered into a celestial sunburst, suspended upon a delicate station chain. Designed to catch nocturnal light with quiet, breathtaking majesty.
+            </p>
+            <div class="pendant-price-row">
+              <span class="pendant-price">$285.00</span>
+              
+                <span class="pendant-price-old">$320.00</span>
+              
+            </div>
+            <div class="pendant-actions">
+              <button class="btn-primary js-add-to-cart pendant-cart-btn" data-product-id="6">
+                ACQUIRE PIECE · $285.00
+              </button>
+              <a href="./product/lumiere-baroque-pearl-choker/index.html" class="btn-secondary pendant-view-btn">
+                VIEW ATELIER DETAILS &rarr;
+              </a>
+            </div>
+          </div>
+
+          
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── UNIFIED 3D REALISTIC BUTTERFLY SYSTEM ─── -->
+    <div id="butterfly-3d" class="butterfly-3d-root" aria-hidden="true">
+      <div class="butterfly-rig" id="butterfly-rig">
+        <!-- Left Wing Hinge -->
+        <div class="wing-bracket wing-bracket-left" id="wing-bracket-left">
+          <div class="wing-surface wing-surface-left" id="wing-surface-left">
+            <img src="./static/images/wing-left.png" class="wing-texture" alt="" />
+          </div>
+        </div>
+
+        <!-- Central Anatomical Body -->
+        <div class="butterfly-center-body" id="butterfly-body">
+          <img src="./static/images/butterfly-body.png" class="body-texture" alt="" />
+          <div class="body-aurora"></div>
+        </div>
+
+        <!-- Right Wing Hinge -->
+        <div class="wing-bracket wing-bracket-right" id="wing-bracket-right">
+          <div class="wing-surface wing-surface-right" id="wing-surface-right">
+            <img src="./static/images/wing-right.png" class="wing-texture" alt="" />
+          </div>
+        </div>
+      </div>
+    </div>
+
+<!-- ==========================================================================
+     BELOW HERO - 3 COLUMN EDITORIAL CARDS
+     Background: #050505
+     Number labels in #3B0A6B
+     Section titles in white
+     Divider lines in #3B0A6B
+     ========================================================================== -->
+<section class="editorial-strip">
+  <div class="editorial-grid">
+    <!-- Card 01 -->
+    <div class="editorial-card">
+      <div>
+        <span class="editorial-card-num">01 | Curated Stories</span>
+        <h3 class="editorial-card-title">Tactile Heirlooms</h3>
+        <p class="editorial-card-subtitle">
+          Sculpted silhouettes forged to echo bodily contours. Everyday talismans destined to gather memories, light, and personal patina across generations.
+        </p>
+      </div>
+      <a href="./shop/index.html" class="editorial-card-link">
+        Discover Pieces &rarr;
+      </a>
+    </div>
+
+    <!-- Card 02 -->
+    <div class="editorial-card">
+      <div>
+        <span class="editorial-card-num">02 | Creative Perspectives</span>
+        <h3 class="editorial-card-title">Molten Topography</h3>
+        <p class="editorial-card-subtitle">
+          Unconstrained by commercial symmetry. Lost-wax casting captures the violent serenity of tidal waves, cooled magma, and untreated Australian minerals.
+        </p>
+      </div>
+      <a href="./journal/index.html" class="editorial-card-link">
+        Read Dialogues &rarr;
+      </a>
+    </div>
+
+    <!-- Card 03 -->
+    <div class="editorial-card">
+      <div>
+        <span class="editorial-card-num">03 | A More Mindful Tomorrow</span>
+        <h3 class="editorial-card-title">Conscious Metallurgy</h3>
+        <p class="editorial-card-subtitle">
+          100% certified recycled sterling silver, heavy 3.0-micron gold vermeil, and responsibly panned teal sapphires sourced with strict zero-chemical ethics.
+        </p>
+      </div>
+      <a href="./about/index.html" class="editorial-card-link">
+        Our Traceability &rarr;
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     FEATURED PRODUCTS SECTION (4-Column Dark Grid)
+     Background: #0d0d0d
+     Hover border: #00E5FF
+     Price in #00E5FF
+     Add to Cart button: #3B0A6B bg, #00E5FF text
+     ========================================================================== -->
+<section class="section-spacing">
+  <div class="container">
+    <div class="section-header" style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 1.5rem;">
+      <div>
+        <span class="section-eyebrow">The Demi-Fine Selection</span>
+        <h2 class="section-title">Signature Creations</h2>
+        <p class="section-subtitle">
+          Intimately weighted pieces designed for solitary quietude or maximalist layering.
+        </p>
+      </div>
+      <div>
+        <a href="./shop/index.html" class="btn-secondary" style="font-size: 0.72rem;">
+          VIEW FULL ARCHIVE (8) &rarr;
+        </a>
+      </div>
+    </div>
+
+    <!-- 4-Column Product Grid -->
+    <div class="product-grid">
+      
+        <div class="product-card">
+          <!-- Card Media -->
+          <div class="product-card-media">
+            
+              <img src="./media/products/the-cyan-monolith-articulated-choker.svg" alt="The Cyan Monolith Articulated Choker" loading="lazy">
+            
+
+            <!-- Badges -->
+            <div class="product-badge-group">
+              
+              
+                <span class="badge-tag badge-new">NEW</span>
+              
+            </div>
+
+            <!-- Quick Add to Cart Overlay (#3B0A6B background, #00E5FF text) -->
+            <div class="product-quick-add">
+              <button type="button" class="quick-add-btn js-add-to-cart" data-product-id="13">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <line x1="12" y1="5" x2="12" y2="19"></line>
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+                ADD TO CART · $680.00
+              </button>
+            </div>
+          </div>
+
+          <!-- Card Content Info -->
+          <div class="product-card-info">
+            <div>
+              <p class="product-card-material">Heavy 18K Gold Vermeil &amp; Raw Rough Tourmaline</p>
+              <h3 class="product-card-title product-name">
+                <a href="./product/the-cyan-monolith-articulated-choker/index.html">The Cyan Monolith Articulated Choker</a>
+              </h3>
+            </div>
+            
+            <div class="product-card-price-row">
+              <span class="product-price-current">$680.00</span>
+              
+            </div>
+          </div>
+        </div>
+      
+        <div class="product-card">
+          <!-- Card Media -->
+          <div class="product-card-media">
+            
+              <img src="./media/products/tides-bezel-tennis-bracelet.svg" alt="Tides Bezel Tennis Bracelet" loading="lazy">
+            
+
+            <!-- Badges -->
+            <div class="product-badge-group">
+              
+                <span class="badge-tag badge-sale">-14% SALE</span>
+              
+              
+            </div>
+
+            <!-- Quick Add to Cart Overlay (#3B0A6B background, #00E5FF text) -->
+            <div class="product-quick-add">
+              <button type="button" class="quick-add-btn js-add-to-cart" data-product-id="12">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <line x1="12" y1="5" x2="12" y2="19"></line>
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+                ADD TO CART · $310.00
+              </button>
+            </div>
+          </div>
+
+          <!-- Card Content Info -->
+          <div class="product-card-info">
+            <div>
+              <p class="product-card-material">18K Gold Vermeil, Teal Spinel Crystals</p>
+              <h3 class="product-card-title product-name">
+                <a href="./product/tides-bezel-tennis-bracelet/index.html">Tides Bezel Tennis Bracelet</a>
+              </h3>
+            </div>
+            
+            <div class="product-card-price-row">
+              <span class="product-price-current">$310.00</span>
+              
+                <span class="product-price-old">$360.00</span>
+              
+            </div>
+          </div>
+        </div>
+      
+        <div class="product-card">
+          <!-- Card Media -->
+          <div class="product-card-media">
+            
+              <img src="./media/products/nocturne-hand-braided-cuff.svg" alt="Nocturne Hand-Braided Cuff" loading="lazy">
+            
+
+            <!-- Badges -->
+            <div class="product-badge-group">
+              
+              
+                <span class="badge-tag badge-new">NEW</span>
+              
+            </div>
+
+            <!-- Quick Add to Cart Overlay (#3B0A6B background, #00E5FF text) -->
+            <div class="product-quick-add">
+              <button type="button" class="quick-add-btn js-add-to-cart" data-product-id="11">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <line x1="12" y1="5" x2="12" y2="19"></line>
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+                ADD TO CART · $290.00
+              </button>
+            </div>
+          </div>
+
+          <!-- Card Content Info -->
+          <div class="product-card-info">
+            <div>
+              <p class="product-card-material">Solid 925 Sterling Silver, Dark Patina Accent</p>
+              <h3 class="product-card-title product-name">
+                <a href="./product/nocturne-hand-braided-cuff/index.html">Nocturne Hand-Braided Cuff</a>
+              </h3>
+            </div>
+            
+            <div class="product-card-price-row">
+              <span class="product-price-current">$290.00</span>
+              
+            </div>
+          </div>
+        </div>
+      
+        <div class="product-card">
+          <!-- Card Media -->
+          <div class="product-card-media">
+            
+              <img src="./media/products/echo-sculpted-ribbed-hoops.svg" alt="Echo Sculpted Ribbed Hoops" loading="lazy">
+            
+
+            <!-- Badges -->
+            <div class="product-badge-group">
+              
+                <span class="badge-tag badge-sale">-14% SALE</span>
+              
+              
+            </div>
+
+            <!-- Quick Add to Cart Overlay (#3B0A6B background, #00E5FF text) -->
+            <div class="product-quick-add">
+              <button type="button" class="quick-add-btn js-add-to-cart" data-product-id="9">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <line x1="12" y1="5" x2="12" y2="19"></line>
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+                ADD TO CART · $120.00
+              </button>
+            </div>
+          </div>
+
+          <!-- Card Content Info -->
+          <div class="product-card-info">
+            <div>
+              <p class="product-card-material">18K Solid Gold Vermeil 3.0 Microns</p>
+              <h3 class="product-card-title product-name">
+                <a href="./product/echo-sculpted-ribbed-hoops/index.html">Echo Sculpted Ribbed Hoops</a>
+              </h3>
+            </div>
+            
+            <div class="product-card-price-row">
+              <span class="product-price-current">$120.00</span>
+              
+                <span class="product-price-old">$140.00</span>
+              
+            </div>
+          </div>
+        </div>
+      
+        <div class="product-card">
+          <!-- Card Media -->
+          <div class="product-card-media">
+            
+              <img src="./media/products/aura-silhouette-teardrop-drops.svg" alt="Aura Silhouette Teardrop Drops" loading="lazy">
+            
+
+            <!-- Badges -->
+            <div class="product-badge-group">
+              
+              
+                <span class="badge-tag badge-new">NEW</span>
+              
+            </div>
+
+            <!-- Quick Add to Cart Overlay (#3B0A6B background, #00E5FF text) -->
+            <div class="product-quick-add">
+              <button type="button" class="quick-add-btn js-add-to-cart" data-product-id="8">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <line x1="12" y1="5" x2="12" y2="19"></line>
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+                ADD TO CART · $185.00
+              </button>
+            </div>
+          </div>
+
+          <!-- Card Content Info -->
+          <div class="product-card-info">
+            <div>
+              <p class="product-card-material">18K Yellow Gold Vermeil, Green Chrysoprase</p>
+              <h3 class="product-card-title product-name">
+                <a href="./product/aura-silhouette-teardrop-drops/index.html">Aura Silhouette Teardrop Drops</a>
+              </h3>
+            </div>
+            
+            <div class="product-card-price-row">
+              <span class="product-price-current">$185.00</span>
+              
+            </div>
+          </div>
+        </div>
+      
+        <div class="product-card">
+          <!-- Card Media -->
+          <div class="product-card-media">
+            
+              <img src="./media/products/lumiere-baroque-pearl-choker.svg" alt="Lumière Baroque Pearl Choker" loading="lazy">
+            
+
+            <!-- Badges -->
+            <div class="product-badge-group">
+              
+                <span class="badge-tag badge-sale">-11% SALE</span>
+              
+              
+            </div>
+
+            <!-- Quick Add to Cart Overlay (#3B0A6B background, #00E5FF text) -->
+            <div class="product-quick-add">
+              <button type="button" class="quick-add-btn js-add-to-cart" data-product-id="6">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <line x1="12" y1="5" x2="12" y2="19"></line>
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+                ADD TO CART · $285.00
+              </button>
+            </div>
+          </div>
+
+          <!-- Card Content Info -->
+          <div class="product-card-info">
+            <div>
+              <p class="product-card-material">Sustainably Farmed Tahitian Baroque Pearls, 14K Gold Lock</p>
+              <h3 class="product-card-title product-name">
+                <a href="./product/lumiere-baroque-pearl-choker/index.html">Lumière Baroque Pearl Choker</a>
+              </h3>
+            </div>
+            
+            <div class="product-card-price-row">
+              <span class="product-price-current">$285.00</span>
+              
+                <span class="product-price-old">$320.00</span>
+              
+            </div>
+          </div>
+        </div>
+      
+        <div class="product-card">
+          <!-- Card Media -->
+          <div class="product-card-media">
+            
+              <img src="./media/products/cyan-solitude-talisman-pendant.svg" alt="Cyan Solitude Talisman Pendant" loading="lazy">
+            
+
+            <!-- Badges -->
+            <div class="product-badge-group">
+              
+              
+                <span class="badge-tag badge-new">NEW</span>
+              
+            </div>
+
+            <!-- Quick Add to Cart Overlay (#3B0A6B background, #00E5FF text) -->
+            <div class="product-quick-add">
+              <button type="button" class="quick-add-btn js-add-to-cart" data-product-id="5">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <line x1="12" y1="5" x2="12" y2="19"></line>
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+                ADD TO CART · $275.00
+              </button>
+            </div>
+          </div>
+
+          <!-- Card Content Info -->
+          <div class="product-card-info">
+            <div>
+              <p class="product-card-material">18K Gold Vermeil, Deep Sea Teal Sapphire</p>
+              <h3 class="product-card-title product-name">
+                <a href="./product/cyan-solitude-talisman-pendant/index.html">Cyan Solitude Talisman Pendant</a>
+              </h3>
+            </div>
+            
+            <div class="product-card-price-row">
+              <span class="product-price-current">$275.00</span>
+              
+            </div>
+          </div>
+        </div>
+      
+        <div class="product-card">
+          <!-- Card Media -->
+          <div class="product-card-media">
+            
+              <img src="./media/products/the-serpentis-hammered-coil.svg" alt="The Serpentis Hammered Coil" loading="lazy">
+            
+
+            <!-- Badges -->
+            <div class="product-badge-group">
+              
+              
+            </div>
+
+            <!-- Quick Add to Cart Overlay (#3B0A6B background, #00E5FF text) -->
+            <div class="product-quick-add">
+              <button type="button" class="quick-add-btn js-add-to-cart" data-product-id="4">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <line x1="12" y1="5" x2="12" y2="19"></line>
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+                ADD TO CART · $155.00
+              </button>
+            </div>
+          </div>
+
+          <!-- Card Content Info -->
+          <div class="product-card-info">
+            <div>
+              <p class="product-card-material">18K Gold Vermeil &amp; Matte Antique Finish</p>
+              <h3 class="product-card-title product-name">
+                <a href="./product/the-serpentis-hammered-coil/index.html">The Serpentis Hammered Coil</a>
+              </h3>
+            </div>
+            
+            <div class="product-card-price-row">
+              <span class="product-price-current">$155.00</span>
+              
+            </div>
+          </div>
+        </div>
+      
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     FEATURED COLLECTION BANNER (Signature Haute Edition)
+     linear-gradient(135deg, #050505 0%, #3B0A6B 50%, #050505 100%)
+     ========================================================================== -->
+<section class="signature-banner-section">
+  <div class="container">
+    <div class="signature-banner-grid">
+      <div class="signature-banner-content">
+        <span class="section-eyebrow">Haute Demi-Fine Series</span>
+        <h2 class="section-title" style="font-size: clamp(2.5rem, 4.5vw, 4rem); margin-bottom: 1.5rem;">
+          The Cyan Monolith Capsule
+        </h2>
+        <p style="font-size: 1rem; color: var(--off-white); opacity: 0.85; line-height: 1.8; margin-bottom: 2.5rem; max-width: 520px;">
+          Inspired by cosmic topography and mineral tension. Each piece in this limited series features electric cyan gems set against hand-burnished deep purple patinas that refract low light with sculptural majesty.
+        </p>
+        <div style="display: flex; gap: 1.5rem; align-items: center; flex-wrap: wrap;">
+          <a href="./category/signature/index.html" class="btn-primary">
+            EXPLORE THE CAPSULE
+          </a>
+          <a href="./product/the-cyan-monolith-articulated-choker/index.html" class="btn-editorial">
+            VIEW MONOLITH CHOKER &rarr;
+          </a>
+        </div>
+      </div>
+
+      <div class="signature-banner-art">
+        <img src="./static/images/placeholder/the-cyan-monolith-articulated-choker.svg" alt="Haute Cyan Silhouette" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     CATEGORY HIGHLIGHT SECTION
+     ========================================================================== -->
+<section class="section-spacing" style="border-bottom: 1px solid var(--border-purple);">
+  <div class="container">
+    <div class="section-header text-center" style="text-align: center; max-width: 650px; margin-left: auto; margin-right: auto;">
+      <span class="section-eyebrow">Atelier Portfolios</span>
+      <h2 class="section-title">Explore by Form</h2>
+      <p class="section-subtitle" style="margin-left: auto; margin-right: auto;">
+        From monumental knuckle signets to featherweight ear drops, navigate through our metallurgical disciplines.
+      </p>
+    </div>
+
+    <div class="product-grid" style="grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));">
+      
+        <a href="./category/bracelets/index.html" class="product-card" style="text-align: center; padding: 2.5rem 1.5rem;">
+          <div style="width: 80px; height: 80px; margin: 0 auto 1.5rem; border-radius: 50%; background: rgba(59, 10, 107, 0.45); display: flex; align-items: center; justify-content: center; border: 1px solid var(--cyan); box-shadow: 0 0 14px var(--cyan-glow);">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="var(--cyan)" stroke-width="1.8">
+              <circle cx="12" cy="12" r="9"></circle>
+              <polygon points="12,7 16,12 12,17 8,12"></polygon>
+            </svg>
+          </div>
+          <h3 class="product-name" style="font-size: 1.45rem; margin-bottom: 0.5rem;">Bracelets &amp; Cuffs</h3>
+          <p style="font-size: 0.8rem; color: var(--off-white); opacity: 0.7; line-height: 1.5;">Cast in solid recycled sterling silver and thick …</p>
+          <span class="uppercase-track text-cyan" style="display: block; margin-top: 1.25rem;">View Archive &rarr;</span>
+        </a>
+      
+        <a href="./category/earrings/index.html" class="product-card" style="text-align: center; padding: 2.5rem 1.5rem;">
+          <div style="width: 80px; height: 80px; margin: 0 auto 1.5rem; border-radius: 50%; background: rgba(59, 10, 107, 0.45); display: flex; align-items: center; justify-content: center; border: 1px solid var(--cyan); box-shadow: 0 0 14px var(--cyan-glow);">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="var(--cyan)" stroke-width="1.8">
+              <circle cx="12" cy="12" r="9"></circle>
+              <polygon points="12,7 16,12 12,17 8,12"></polygon>
+            </svg>
+          </div>
+          <h3 class="product-name" style="font-size: 1.45rem; margin-bottom: 0.5rem;">Earrings</h3>
+          <p style="font-size: 0.8rem; color: var(--off-white); opacity: 0.7; line-height: 1.5;">From quiet micro-huggies to bold architectural drops, each …</p>
+          <span class="uppercase-track text-cyan" style="display: block; margin-top: 1.25rem;">View Archive &rarr;</span>
+        </a>
+      
+        <a href="./category/necklaces/index.html" class="product-card" style="text-align: center; padding: 2.5rem 1.5rem;">
+          <div style="width: 80px; height: 80px; margin: 0 auto 1.5rem; border-radius: 50%; background: rgba(59, 10, 107, 0.45); display: flex; align-items: center; justify-content: center; border: 1px solid var(--cyan); box-shadow: 0 0 14px var(--cyan-glow);">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="var(--cyan)" stroke-width="1.8">
+              <circle cx="12" cy="12" r="9"></circle>
+              <polygon points="12,7 16,12 12,17 8,12"></polygon>
+            </svg>
+          </div>
+          <h3 class="product-name" style="font-size: 1.45rem; margin-bottom: 0.5rem;">Necklaces &amp; Pendants</h3>
+          <p style="font-size: 0.8rem; color: var(--off-white); opacity: 0.7; line-height: 1.5;">Fluid chains, tactile chokers, and solitary talisman pendants …</p>
+          <span class="uppercase-track text-cyan" style="display: block; margin-top: 1.25rem;">View Archive &rarr;</span>
+        </a>
+      
+        <a href="./category/rings/index.html" class="product-card" style="text-align: center; padding: 2.5rem 1.5rem;">
+          <div style="width: 80px; height: 80px; margin: 0 auto 1.5rem; border-radius: 50%; background: rgba(59, 10, 107, 0.45); display: flex; align-items: center; justify-content: center; border: 1px solid var(--cyan); box-shadow: 0 0 14px var(--cyan-glow);">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="var(--cyan)" stroke-width="1.8">
+              <circle cx="12" cy="12" r="9"></circle>
+              <polygon points="12,7 16,12 12,17 8,12"></polygon>
+            </svg>
+          </div>
+          <h3 class="product-name" style="font-size: 1.45rem; margin-bottom: 0.5rem;">Rings</h3>
+          <p style="font-size: 0.8rem; color: var(--off-white); opacity: 0.7; line-height: 1.5;">Sculptural silhouettes crafted in heavyweight 18k gold vermeil …</p>
+          <span class="uppercase-track text-cyan" style="display: block; margin-top: 1.25rem;">View Archive &rarr;</span>
+        </a>
+      
+        <a href="./category/signature/index.html" class="product-card" style="text-align: center; padding: 2.5rem 1.5rem;">
+          <div style="width: 80px; height: 80px; margin: 0 auto 1.5rem; border-radius: 50%; background: rgba(59, 10, 107, 0.45); display: flex; align-items: center; justify-content: center; border: 1px solid var(--cyan); box-shadow: 0 0 14px var(--cyan-glow);">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="var(--cyan)" stroke-width="1.8">
+              <circle cx="12" cy="12" r="9"></circle>
+              <polygon points="12,7 16,12 12,17 8,12"></polygon>
+            </svg>
+          </div>
+          <h3 class="product-name" style="font-size: 1.45rem; margin-bottom: 0.5rem;">Signature Edition</h3>
+          <p style="font-size: 0.8rem; color: var(--off-white); opacity: 0.7; line-height: 1.5;">Our seasonal haute-editorial demi-fine capsule exploring oceanic topography …</p>
+          <span class="uppercase-track text-cyan" style="display: block; margin-top: 1.25rem;">View Archive &rarr;</span>
+        </a>
+      
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     EDITORIAL JOURNAL / BLOG TEASER SECTION
+     ========================================================================== -->
+<section class="section-spacing">
+  <div class="container">
+    <div class="section-header" style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 1.5rem;">
+      <div>
+        <span class="section-eyebrow">The Cyan Journal</span>
+        <h2 class="section-title">Cultural Dialogues</h2>
+        <p class="section-subtitle">
+          Intimate reflections on art, material consciousness, and the modern jewelry landscape.
+        </p>
+      </div>
+      <div>
+        <a href="./journal/index.html" class="btn-secondary" style="font-size: 0.72rem;">
+          ALL JOURNAL ESSAYS &rarr;
+        </a>
+      </div>
+    </div>
+
+    <div class="journal-teaser-grid">
+      
+        <article class="journal-card">
+          <a href="./journal/art-of-slow-adornment-care-rituals/index.html" class="journal-card-media">
+            
+              <img src="./media/journal/journal_art-of-slow-adornment-care-rituals.svg" alt="The Art of Slow Adornment: Care Rituals for Lifelong Wear" loading="lazy">
+            
+          </a>
+          <div class="journal-card-meta">
+            <span>Rituals</span>
+            <span>·</span>
+            <span>4 min read</span>
+          </div>
+          <h3 class="journal-card-title">
+            <a href="./journal/art-of-slow-adornment-care-rituals/index.html">The Art of Slow Adornment: Care Rituals for Lifelong Wear</a>
+          </h3>
+          <p class="journal-card-excerpt">
+            Jewelry is an intimate physical companion. Taking moments to clean, polish, and lovingly store your demi-fine pieces transforms maintenance into a quiet meditative ritual.
+          </p>
+          <a href="./journal/art-of-slow-adornment-care-rituals/index.html" class="journal-card-readmore">
+            Read Reflection &rarr;
+          </a>
+        </article>
+      
+        <article class="journal-card">
+          <a href="./journal/ethical-sourcing-australian-minerals/index.html" class="journal-card-media">
+            
+              <img src="./media/journal/journal_ethical-sourcing-australian-minerals.svg" alt="Between Tide and Gold: Ethical Sourcing in Australian Mineral Basins" loading="lazy">
+            
+          </a>
+          <div class="journal-card-meta">
+            <span>Provenance</span>
+            <span>·</span>
+            <span>7 min read</span>
+          </div>
+          <h3 class="journal-card-title">
+            <a href="./journal/ethical-sourcing-australian-minerals/index.html">Between Tide and Gold: Ethical Sourcing in Australian Mineral Basins</a>
+          </h3>
+          <p class="journal-card-excerpt">
+            Our obsession with deep teal was born on the wind-swept volcanic plateaus of Central Queensland, where ancient geothermal flows crystallized rare parti-color sapphires.
+          </p>
+          <a href="./journal/ethical-sourcing-australian-minerals/index.html" class="journal-card-readmore">
+            Read Reflection &rarr;
+          </a>
+        </article>
+      
+        <article class="journal-card">
+          <a href="./journal/philosophy-of-demi-fine-metals/index.html" class="journal-card-media">
+            
+              <img src="./media/journal/journal_philosophy-of-demi-fine-metals.svg" alt="Form &amp; Resonance: The Philosophy of Demi-Fine Metals" loading="lazy">
+            
+          </a>
+          <div class="journal-card-meta">
+            <span>Philosophy</span>
+            <span>·</span>
+            <span>5 min read</span>
+          </div>
+          <h3 class="journal-card-title">
+            <a href="./journal/philosophy-of-demi-fine-metals/index.html">Form &amp; Resonance: The Philosophy of Demi-Fine Metals</a>
+          </h3>
+          <p class="journal-card-excerpt">
+            In an era of fleeting hyper-consumption, demi-fine jewelry occupies a sacred sanctuary between impermanent costume trinkets and inaccessible vault-locked high jewelry.
+          </p>
+          <a href="./journal/philosophy-of-demi-fine-metals/index.html" class="journal-card-readmore">
+            Read Reflection &rarr;
+          </a>
+        </article>
+      
+    </div>
+  </div>
+</section>
+
+  </main>
+
+  <!-- Global Luxury Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <!-- Col 1: Exact Brand Wordmark in Cormorant Garamond -->
+        <div>
+          <div class="footer-logo">cyan</div>
+          <p class="footer-brand-text">
+            Demi-fine jewelry created in thoughtful counterpoint to fleeting trends. Sculpted in recycled precious metals and conscious minerals.
+          </p>
+          <p class="uppercase-track text-cyan" style="margin-top: 1.5rem;">
+            A Deeper Kind of Beauty
+          </p>
+        </div>
+
+        <!-- Col 2: The Collections -->
+        <div>
+          <h4 class="footer-col-title">Collections</h4>
+          <ul class="footer-links">
+            <li><a href="./category/rings/index.html" class="footer-link">Rings & Signets</a></li>
+            <li><a href="./category/necklaces/index.html" class="footer-link">Necklaces & Pendants</a></li>
+            <li><a href="./category/earrings/index.html" class="footer-link">Earrings & Drops</a></li>
+            <li><a href="./category/bracelets/index.html" class="footer-link">Bracelets & Cuffs</a></li>
+            <li><a href="./category/signature/index.html" class="footer-link">Signature Archive</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 3: Editorial & Care -->
+        <div>
+          <h4 class="footer-col-title">Atelier</h4>
+          <ul class="footer-links">
+            <li><a href="./about/index.html" class="footer-link">Our Philosophy</a></li>
+            <li><a href="./journal/index.html" class="footer-link">Editorial Journal</a></li>
+            <li><a href="./contact/index.html" class="footer-link">Concierge & Bespoke</a></li>
+            <li><a href="./about/index.html#sustainability" class="footer-link">Ethical Sourcing</a></li>
+            <li><a href="./about/index.html#care" class="footer-link">Jewelry Care Guide</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 4: Newsletter / Private Circle -->
+        <div>
+          <h4 class="footer-col-title">The Cyan Circle</h4>
+          <p style="font-size: 0.85rem; color: var(--off-white); opacity: 0.8; line-height: 1.6;">
+            Receive invitations to private numbered capsules and intimate journal essays.
+          </p>
+          <form class="footer-newsletter-form" onsubmit="event.preventDefault(); showToast('Welcome to the Cyan Circle.'); this.reset();">
+            <input type="email" placeholder="Your email address" class="footer-newsletter-input" required>
+            <button type="submit" class="footer-newsletter-btn">Join</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Bottom Bar -->
+      <div class="footer-bottom">
+        <div>&copy; 2026 CYAN JEWELRY ATELIER. ALL RIGHTS RESERVED.</div>
+        <div style="display: flex; gap: 2rem;">
+          <a href="./about/index.html">PRIVACY POLICY</a>
+          <a href="./about/index.html">TERMS OF PATRONAGE</a>
+          <a href="./contact/index.html">ACCESSIBILITY</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-notification" id="app-toast">
+    <span class="toast-dot"></span>
+    <span class="toast-text"></span>
+  </div>
+
+  <!-- JavaScript -->
+  <script src="./static/js/main.js"></script>
+  <script src="./static/js/butterfly.js?v=slow_unison_v5"></script>
+  
+</body>
+</html>

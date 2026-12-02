@@ -1,0 +1,263 @@
+ 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Join The Cyan Circle · Demi-Fine Jewelry</title>
+  <meta name="description" content="cyan — demi-fine jewelry brand. A deeper kind of beauty.">
+  
+  <!-- Favicon using brand cyan & purple -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23050505'/><circle cx='50' cy='50' r='42' stroke='%233B0A6B' stroke-width='4' fill='none'/><text x='50' y='65' font-family='serif' font-size='44' fill='%2300E5FF' text-anchor='middle'>c</text></svg>">
+
+  <!-- Google Fonts Preconnect and Links for Cormorant Garamond & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Cormorant:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Core Stylesheet -->
+  <link rel="stylesheet" href="../static/css/main.css">
+  <link rel="stylesheet" href="../static/css/butterfly.css?v=natural_scroll_v1">
+  
+</head>
+<body class="">
+
+  <!-- Navigation Header -->
+  <header class="site-header">
+    <div class="nav-inner">
+      <!-- Left: Exact Wordmark "cyan" in Cormorant Garamond (#00E5FF) -->
+      <a href="../index.html" class="nav-logo">cyan</a>
+
+      <!-- Center: Navigation Links (HOME ABOUT EXPERIENCE JOURNAL CONTACT) -->
+      <nav class="nav-links">
+        <a href="../index.html" class="nav-link ">Home</a>
+        <a href="../about/index.html" class="nav-link ">About</a>
+        <a href="../shop/index.html" class="nav-link ">Experience</a>
+        <a href="../journal/index.html" class="nav-link ">Journal</a>
+        <a href="../contact/index.html" class="nav-link ">Contact</a>
+      </nav>
+
+      <!-- Right: Action Icons (Search, Account, Cart) in #00E5FF -->
+      <div class="nav-actions">
+        <!-- Search Trigger -->
+        <button type="button" class="nav-action-btn js-search-trigger" title="Search Collection" aria-label="Search">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+
+        <!-- Account / Sign In -->
+        
+          <a href="../login/index.html" class="nav-action-btn" title="Sign in" aria-label="Sign in">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+          </a>
+        
+
+        <!-- Cart Icon -->
+        <a href="../cart/index.html" class="nav-action-btn" title="Your Bag" aria-label="Cart">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span class="cart-icon-badge cart-count-badge" style="display: none;">
+            0
+          </span>
+        </a>
+
+        <!-- Mobile Menu Hamburger -->
+        <button type="button" class="mobile-menu-btn" aria-label="Open navigation menu">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <aside class="mobile-nav-drawer" aria-hidden="true">
+    <button class="mobile-drawer-close" aria-label="Close menu">&times;</button>
+    <div class="mobile-nav-links">
+      <a href="../index.html" class="mobile-nav-link">Home</a>
+      <a href="../about/index.html" class="mobile-nav-link">About</a>
+      <a href="../shop/index.html" class="mobile-nav-link">Experience</a>
+      <a href="../journal/index.html" class="mobile-nav-link">Journal</a>
+      <a href="../contact/index.html" class="mobile-nav-link">Contact</a>
+      <a href="../cart/index.html" class="mobile-nav-link">Shopping Bag (0)</a>
+      
+        <a href="../login/index.html" class="mobile-nav-link">Member Sign In</a>
+      
+    </div>
+    <div class="mobile-drawer-footer">
+      <p class="uppercase-track text-cyan">A Deeper Kind of Beauty</p>
+      <p style="font-size: 0.8rem; color: var(--off-white); opacity: 0.7; margin-top: 0.5rem;">Demi-fine jewelry atelier © 2026</p>
+    </div>
+  </aside>
+
+  <!-- Global Search Modal Overlay -->
+  <div class="search-modal-overlay" role="dialog" aria-modal="true">
+    <button class="search-modal-close" aria-label="Close search">&times;</button>
+    <div class="search-modal-box">
+      <span class="section-eyebrow">Search Cyan Archive</span>
+      <form action="../search/index.html" method="GET">
+        <input type="text" name="q" class="search-modal-input" placeholder="Type piece, stone, or keyword..." autocomplete="off">
+        <p style="margin-top: 1rem; font-size: 0.85rem; color: var(--off-white); opacity: 0.8;">
+          Suggested: <a href="../search/index.html?q=sapphire" class="text-cyan">Teal Sapphire</a> · <a href="../search/index.html?q=vermeil" class="text-cyan">18K Vermeil</a> · <a href="../search/index.html?q=signet" class="text-cyan">Signet</a> · <a href="../search/index.html?q=pearl" class="text-cyan">Baroque Pearl</a>
+        </p>
+      </form>
+    </div>
+  </div>
+
+  <!-- Django Notification Messages -->
+  
+
+  <!-- Main Content Block -->
+  <main id="main-content">
+    
+<div class="section-spacing" style="padding-top: 9.5rem; min-height: 80vh; display: flex; align-items: center;">
+  <div class="container-narrow" style="max-width: 580px;">
+    
+    <div style="background-color: #0d0d0d; border: 1px solid var(--purple); padding: 3.5rem 3rem; box-shadow: 0 16px 45px rgba(0,0,0,0.85), 0 0 20px var(--cyan-glow);">
+      <div style="text-align: center; margin-bottom: 2.5rem;">
+        <span class="section-eyebrow">Atelier Membership</span>
+        <h1 style="font-size: 2.2rem; margin-bottom: 0.5rem; color: var(--white);">Join The Circle</h1>
+        <p style="font-size: 0.85rem; color: var(--off-white); opacity: 0.75;">Enjoy priority allocations of numbered collections and editorial journals.</p>
+      </div>
+
+      <form method="POST" action="../register/index.html">
+        <input type="hidden" name="csrfmiddlewaretoken" value="vOqZYNcmj3tKs6Hpordgz10wcLaEUTwOdVjIQhU17PYzRCP6qGTkbnGgCH7D0EH4">
+        
+        <div class="form-group">
+          <label class="form-label">Username</label>
+          <input type="text" name="username" class="form-input" placeholder="Username" maxlength="150" required aria-describedby="id_username_helptext" id="id_username">
+          
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <input type="email" name="email" class="form-input" placeholder="Email Address" maxlength="254" id="id_email">
+          
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label class="form-label">First Name</label>
+            <input type="text" name="first_name" class="form-input" placeholder="First Name" maxlength="150" id="id_first_name">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Last Name</label>
+            <input type="text" name="last_name" class="form-input" placeholder="Last Name" maxlength="150" id="id_last_name">
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label class="form-label">Password</label>
+            <input type="password" name="password" class="form-input" placeholder="Create Password" required id="id_password">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Confirm Password</label>
+            <input type="password" name="password_confirm" class="form-input" placeholder="Confirm Password" required id="id_password_confirm">
+          </div>
+        </div>
+        
+
+        <button type="submit" class="btn-primary" style="width: 100%; padding: 1rem; margin-top: 1rem;">
+          CREATE PATRON PROFILE
+        </button>
+      </form>
+
+      <div style="margin-top: 2rem; text-align: center; border-top: 1px solid var(--purple); padding-top: 1.5rem; font-size: 0.82rem; color: var(--off-white); opacity: 0.8;">
+        Already registered? 
+        <a href="../login/index.html" class="text-cyan" style="font-weight: 500; text-decoration: underline;">Sign in to your account</a>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+  </main>
+
+  <!-- Global Luxury Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <!-- Col 1: Exact Brand Wordmark in Cormorant Garamond -->
+        <div>
+          <div class="footer-logo">cyan</div>
+          <p class="footer-brand-text">
+            Demi-fine jewelry created in thoughtful counterpoint to fleeting trends. Sculpted in recycled precious metals and conscious minerals.
+          </p>
+          <p class="uppercase-track text-cyan" style="margin-top: 1.5rem;">
+            A Deeper Kind of Beauty
+          </p>
+        </div>
+
+        <!-- Col 2: The Collections -->
+        <div>
+          <h4 class="footer-col-title">Collections</h4>
+          <ul class="footer-links">
+            <li><a href="../category/rings/index.html" class="footer-link">Rings & Signets</a></li>
+            <li><a href="../category/necklaces/index.html" class="footer-link">Necklaces & Pendants</a></li>
+            <li><a href="../category/earrings/index.html" class="footer-link">Earrings & Drops</a></li>
+            <li><a href="../category/bracelets/index.html" class="footer-link">Bracelets & Cuffs</a></li>
+            <li><a href="../category/signature/index.html" class="footer-link">Signature Archive</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 3: Editorial & Care -->
+        <div>
+          <h4 class="footer-col-title">Atelier</h4>
+          <ul class="footer-links">
+            <li><a href="../about/index.html" class="footer-link">Our Philosophy</a></li>
+            <li><a href="../journal/index.html" class="footer-link">Editorial Journal</a></li>
+            <li><a href="../contact/index.html" class="footer-link">Concierge & Bespoke</a></li>
+            <li><a href="../about/index.html#sustainability" class="footer-link">Ethical Sourcing</a></li>
+            <li><a href="../about/index.html#care" class="footer-link">Jewelry Care Guide</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 4: Newsletter / Private Circle -->
+        <div>
+          <h4 class="footer-col-title">The Cyan Circle</h4>
+          <p style="font-size: 0.85rem; color: var(--off-white); opacity: 0.8; line-height: 1.6;">
+            Receive invitations to private numbered capsules and intimate journal essays.
+          </p>
+          <form class="footer-newsletter-form" onsubmit="event.preventDefault(); showToast('Welcome to the Cyan Circle.'); this.reset();">
+            <input type="email" placeholder="Your email address" class="footer-newsletter-input" required>
+            <button type="submit" class="footer-newsletter-btn">Join</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Bottom Bar -->
+      <div class="footer-bottom">
+        <div>&copy; 2026 CYAN JEWELRY ATELIER. ALL RIGHTS RESERVED.</div>
+        <div style="display: flex; gap: 2rem;">
+          <a href="../about/index.html">PRIVACY POLICY</a>
+          <a href="../about/index.html">TERMS OF PATRONAGE</a>
+          <a href="../contact/index.html">ACCESSIBILITY</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-notification" id="app-toast">
+    <span class="toast-dot"></span>
+    <span class="toast-text"></span>
+  </div>
+
+  <!-- JavaScript -->
+  <script src="../static/js/main.js"></script>
+  <script src="../static/js/butterfly.js?v=slow_unison_v5"></script>
+  
+</body>
+</html>
