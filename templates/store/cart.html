@@ -1,0 +1,151 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Your Bag · Cyan Demi-Fine Jewelry{% endblock %}
+
+{% block content %}
+<div class="section-spacing" style="padding-top: 8.5rem;">
+  <div class="container">
+    
+    <div class="section-header" style="border-bottom: 1px solid var(--purple); padding-bottom: 2rem; margin-bottom: 3.5rem;">
+      <span class="section-eyebrow">Atelier Cart</span>
+      <h1 class="section-title">Your Selected Pieces</h1>
+    </div>
+
+    {% if items %}
+      <div class="cart-layout">
+        
+        <!-- Cart Items List Table -->
+        <div>
+          <table class="cart-table">
+            <thead>
+              <tr>
+                <th>Piece</th>
+                <th>Price</th>
+                <th>Quantity</th>
+                <th>Total</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for item in items %}
+                <tr class="cart-item-row" data-item-id="{{ item.id }}">
+                  <td>
+                    <div class="cart-item-flex">
+                      <div class="cart-item-thumb">
+                        {% if item.product.image %}
+                          <img src="{{ item.product.image.url }}" alt="{{ item.product.name }}">
+                        {% else %}
+                          <img src="{% static 'images/placeholder/the-sovereign-signet-ring.svg' %}" alt="{{ item.product.name }}">
+                        {% endif %}
+                      </div>
+                      <div>
+                        <h3 class="cart-item-name product-name">
+                          <a href="{{ item.product.get_absolute_url }}">{{ item.product.name }}</a>
+                        </h3>
+                        <p class="cart-item-mat">{{ item.product.material }}</p>
+                      </div>
+                    </div>
+                  </td>
+                  <td>
+                    <span style="font-weight: 500; color: var(--white);">${{ item.product.current_price }}</span>
+                  </td>
+                  <td>
+                    <div class="quantity-stepper" style="display: inline-flex;">
+                      <button type="button" class="qty-btn js-cart-qty-btn" data-item-id="{{ item.id }}" data-action="decrement">&minus;</button>
+                      <input type="number" class="qty-input js-qty-input" data-item-id="{{ item.id }}" value="{{ item.quantity }}" readonly>
+                      <button type="button" class="qty-btn js-cart-qty-btn" data-item-id="{{ item.id }}" data-action="increment">&plus;</button>
+                    </div>
+                  </td>
+                  <td>
+                    <span class="js-line-total text-cyan" data-item-id="{{ item.id }}" style="font-weight: 600;">${{ item.get_cost }}</span>
+                  </td>
+                  <td style="text-align: right;">
+                    <button type="button" class="js-cart-remove-btn" data-item-id="{{ item.id }}" style="background: none; border: none; color: var(--cyan); cursor: pointer; padding: 0.5rem;" title="Remove Piece">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                      </svg>
+                    </button>
+                  </td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+
+          <div style="margin-top: 2rem;">
+            <a href="{% url 'store:shop' %}" class="btn-editorial" style="font-size: 0.72rem;">
+              &larr; CONTINUE BROWSING ARCHIVE
+            </a>
+          </div>
+        </div>
+
+        <!-- Cart Summary Box -->
+        <div>
+          <div class="cart-summary-box">
+            <h2 class="cart-summary-title">Order Summary</h2>
+
+            <!-- Free Shipping Progress -->
+            <div style="margin-bottom: 2rem; padding: 1rem; background-color: rgba(59, 10, 107, 0.35); border: 1px solid var(--purple);">
+              {% if subtotal >= free_shipping_threshold %}
+                <p style="font-size: 0.8rem; color: var(--cyan); font-weight: 500;">
+                  ✓ Your order qualifies for complimentary insured worldwide courier delivery.
+                </p>
+              {% else %}
+                <p style="font-size: 0.8rem; color: var(--white);">
+                  Add <strong class="text-cyan">${{ free_shipping_difference }}</strong> more to unlock complimentary worldwide shipping.
+                </p>
+              {% endif %}
+            </div>
+
+            <div class="summary-row">
+              <span>Subtotal</span>
+              <span class="js-cart-subtotal">${{ subtotal }}</span>
+            </div>
+
+            <div class="summary-row">
+              <span>Insured Shipping</span>
+              <span>{% if shipping == 0 %}Complimentary{% else %}${{ shipping }}{% endif %}</span>
+            </div>
+
+            <div class="summary-row">
+              <span>Atelier Presentation Box</span>
+              <span class="text-cyan">Included</span>
+            </div>
+
+            <div class="summary-row total">
+              <span>Total Estimated</span>
+              <span class="js-cart-grand-total">${{ grand_total }}</span>
+            </div>
+
+            <div style="margin-top: 2.5rem;">
+              <a href="{% url 'store:checkout' %}" class="btn-primary" style="width: 100%; text-align: center; display: block;">
+                PROCEED TO CHECKOUT
+              </a>
+            </div>
+
+            <div style="margin-top: 2rem; text-align: center;">
+              <p style="font-size: 0.7rem; letter-spacing: 0.1em; color: var(--off-white); opacity: 0.7; text-transform: uppercase;">
+                Encrypted 256-Bit Checkout · 30-Day Returns
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    {% else %}
+      <div style="text-align: center; padding: 8rem 2rem; background-color: #0d0d0d; border: 1px solid var(--purple); max-width: 680px; margin: 0 auto;">
+        <span class="section-eyebrow">Quiet Bag</span>
+        <h2 style="font-size: 2.5rem; margin-bottom: 1rem; color: var(--white);">Your bag is currently empty</h2>
+        <p style="color: var(--off-white); opacity: 0.75; margin-bottom: 2.5rem; font-size: 0.95rem;">
+          Take your time exploring our collection of demi-fine jewelry and signature talismans.
+        </p>
+        <a href="{% url 'store:shop' %}" class="btn-primary">
+          EXPLORE THE ARCHIVE
+        </a>
+      </div>
+    {% endif %}
+
+  </div>
+</div>
+{% endblock %}

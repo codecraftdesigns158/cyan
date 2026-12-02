@@ -1,0 +1,90 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}About Cyan · The Demi-Fine Manifesto · A Deeper Kind of Beauty{% endblock %}
+
+{% block content %}
+<div class="section-spacing" style="padding-top: 8.5rem;">
+  <div class="container-narrow">
+    
+    <!-- Manifesto Header -->
+    <div class="section-header" style="text-align: center; margin-bottom: 5rem;">
+      <span class="section-eyebrow">Our Manifesto</span>
+      <h1 class="section-title" style="font-size: clamp(2.8rem, 5vw, 4.5rem); margin-bottom: 2rem;">
+        A Deeper Kind of Beauty
+      </h1>
+      <p style="font-size: 1.25rem; color: var(--off-white); line-height: 1.8; max-width: 720px; margin: 0 auto; font-family: var(--font-brand); font-style: italic;">
+        &ldquo;Jewelry should not be entombed in dark velvet vaults awaiting distant ceremonies. It should breathe against skin, capture the salt of open water, and bear the quiet marks of a life passionately lived.&rdquo;
+      </p>
+    </div>
+
+    <!-- Editorial Narrative Grid -->
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; margin-bottom: 6rem;">
+      <div>
+        <span class="section-eyebrow">01 · Origin & Stance</span>
+        <h2 style="font-size: 2.2rem; margin-bottom: 1.5rem; color: var(--white);">The Bridge of Demi-Fine</h2>
+        <p style="font-size: 0.95rem; color: var(--off-white); opacity: 0.85; line-height: 1.8; margin-bottom: 1.5rem;">
+          Cyan was established in counterpoint to two polarizing extremes: the disposable, toxic impermanence of fast-fashion jewelry, and the prohibitive, conservative austerity of traditional fine jewelry houses.
+        </p>
+        <p style="font-size: 0.95rem; color: var(--off-white); opacity: 0.85; line-height: 1.8;">
+          Our demi-fine metallurgy bridges this chasm. By fusing heavyweight 18-karat gold vermeil at 3.0 microns thickness over substantial cores of certified 925 recycled sterling silver, our creations inherit the heirloom endurance of pure gold with the sculptural freedom of modern art.
+        </p>
+      </div>
+
+      <div style="background-color: #0d0d0d; border: 1px solid var(--purple); padding: 2rem; aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 30px rgba(0,0,0,0.7), 0 0 18px var(--cyan-glow);">
+        <img src="{% static 'images/placeholder/oceanic-wave-sculpted-ring.svg' %}" alt="Sculpted Ring Metallurgy" style="max-height: 85%;">
+      </div>
+    </div>
+
+    <!-- Sourcing Section -->
+    <section id="sustainability" style="border-top: 1px solid var(--purple); padding-top: 5rem; margin-bottom: 6rem;">
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;">
+        <div style="order: 2;">
+          <span class="section-eyebrow">02 · Mineral Provenance</span>
+          <h2 style="font-size: 2.2rem; margin-bottom: 1.5rem; color: var(--white);">Earth-Conscious Geology</h2>
+          <p style="font-size: 0.95rem; color: var(--off-white); opacity: 0.85; line-height: 1.8; margin-bottom: 1.5rem;">
+            Our deep teal tourmalines, unheated Australian sapphires, and Tahitian baroque pearls are sourced exclusively through verified low-impact, small-scale alluvial concessions.
+          </p>
+          <p style="font-size: 0.95rem; color: var(--off-white); opacity: 0.85; line-height: 1.8;">
+            We categorically reject toxic cyanide leaching and industrial strip mines that scar indigenous watersheds. Every gemstone is traced from extraction creek to hand-set bezel.
+          </p>
+        </div>
+
+        <div style="order: 1; background-color: #0d0d0d; border: 1px solid var(--purple); padding: 2rem; aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 30px rgba(0,0,0,0.7), 0 0 18px var(--cyan-glow);">
+          <img src="{% static 'images/placeholder/cyan-solitude-talisman-pendant.svg' %}" alt="Teal Sapphire Provenance" style="max-height: 85%;">
+        </div>
+      </div>
+    </section>
+
+    <!-- Care Ritual Section -->
+    <section id="care" style="border-top: 1px solid var(--purple); padding-top: 5rem;">
+      <div class="section-header text-center" style="text-align: center; margin-bottom: 4rem;">
+        <span class="section-eyebrow">03 · Rituals of Maintenance</span>
+        <h2 class="section-title">Nurturing Your Talismans</h2>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem;">
+        <div style="background-color: #0d0d0d; border: 1px solid var(--purple); padding: 2rem;">
+          <span style="font-family: var(--font-brand); font-size: 1.5rem; color: var(--cyan); display: block; margin-bottom: 1rem;">I. The Daily Touch</span>
+          <p style="font-size: 0.85rem; color: var(--off-white); opacity: 0.85; line-height: 1.6;">
+            Adorn your pieces as the final touch after perfumes, mists, and oils have absorbed into your skin.
+          </p>
+        </div>
+        <div style="background-color: #0d0d0d; border: 1px solid var(--purple); padding: 2rem;">
+          <span style="font-family: var(--font-brand); font-size: 1.5rem; color: var(--cyan); display: block; margin-bottom: 1rem;">II. Gentle Cleansing</span>
+          <p style="font-size: 0.85rem; color: var(--off-white); opacity: 0.85; line-height: 1.6;">
+            Submerge in lukewarm water with mild soap once monthly. Dry with our custom untreated lint-free flannel.
+          </p>
+        </div>
+        <div style="background-color: #0d0d0d; border: 1px solid var(--purple); padding: 2rem;">
+          <span style="font-family: var(--font-brand); font-size: 1.5rem; color: var(--cyan); display: block; margin-bottom: 1rem;">III. Midnight Haven</span>
+          <p style="font-size: 0.85rem; color: var(--off-white); opacity: 0.85; line-height: 1.6;">
+            Store each piece separately inside its anti-tarnish micro-suede pouch to eliminate surface friction.
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,219 @@
+ {% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}cyan · demi-fine jewelry{% endblock %}</title>
+  <meta name="description" content="cyan — demi-fine jewelry brand. A deeper kind of beauty.">
+  
+  <!-- Favicon using brand cyan & purple -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23050505'/><circle cx='50' cy='50' r='42' stroke='%233B0A6B' stroke-width='4' fill='none'/><text x='50' y='65' font-family='serif' font-size='44' fill='%2300E5FF' text-anchor='middle'>c</text></svg>">
+
+  <!-- Google Fonts Preconnect and Links for Cormorant Garamond & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Cormorant:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Core Stylesheet -->
+  <link rel="stylesheet" href="{% static 'css/main.css' %}">
+  <link rel="stylesheet" href="{% static 'css/butterfly.css' %}?v=natural_scroll_v1">
+  {% block extra_css %}{% endblock %}
+</head>
+<body class="{% block body_class %}{% endblock %}">
+
+  <!-- Navigation Header -->
+  <header class="site-header">
+    <div class="nav-inner">
+      <!-- Left: Exact Wordmark "cyan" in Cormorant Garamond (#00E5FF) -->
+      <a href="{% url 'store:index' %}" class="nav-logo">cyan</a>
+
+      <!-- Center: Navigation Links (HOME ABOUT EXPERIENCE JOURNAL CONTACT) -->
+      <nav class="nav-links">
+        <a href="{% url 'store:index' %}" class="nav-link {% if request.resolver_match.url_name == 'index' %}active{% endif %}">Home</a>
+        <a href="{% url 'store:about' %}" class="nav-link {% if request.resolver_match.url_name == 'about' %}active{% endif %}">About</a>
+        <a href="{% url 'store:shop' %}" class="nav-link {% if request.resolver_match.url_name == 'shop' or request.resolver_match.url_name == 'shop_by_category' %}active{% endif %}">Experience</a>
+        <a href="{% url 'store:journal' %}" class="nav-link {% if request.resolver_match.url_name == 'journal' or request.resolver_match.url_name == 'journal_detail' %}active{% endif %}">Journal</a>
+        <a href="{% url 'store:contact' %}" class="nav-link {% if request.resolver_match.url_name == 'contact' %}active{% endif %}">Contact</a>
+      </nav>
+
+      <!-- Right: Action Icons (Search, Account, Cart) in #00E5FF -->
+      <div class="nav-actions">
+        <!-- Search Trigger -->
+        <button type="button" class="nav-action-btn js-search-trigger" title="Search Collection" aria-label="Search">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+
+        <!-- Account / Sign In -->
+        {% if user.is_authenticated %}
+          <a href="{% url 'store:logout' %}" class="nav-action-btn" title="Sign out ({{ user.username }})" aria-label="Account">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+          </a>
+        {% else %}
+          <a href="{% url 'store:login' %}" class="nav-action-btn" title="Sign in" aria-label="Sign in">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+          </a>
+        {% endif %}
+
+        <!-- Cart Icon -->
+        <a href="{% url 'store:cart_detail' %}" class="nav-action-btn" title="Your Bag" aria-label="Cart">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span class="cart-icon-badge cart-count-badge" style="display: {% if cart_item_count > 0 %}flex{% else %}none{% endif %};">
+            {{ cart_item_count }}
+          </span>
+        </a>
+
+        <!-- Mobile Menu Hamburger -->
+        <button type="button" class="mobile-menu-btn" aria-label="Open navigation menu">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <aside class="mobile-nav-drawer" aria-hidden="true">
+    <button class="mobile-drawer-close" aria-label="Close menu">&times;</button>
+    <div class="mobile-nav-links">
+      <a href="{% url 'store:index' %}" class="mobile-nav-link">Home</a>
+      <a href="{% url 'store:about' %}" class="mobile-nav-link">About</a>
+      <a href="{% url 'store:shop' %}" class="mobile-nav-link">Experience</a>
+      <a href="{% url 'store:journal' %}" class="mobile-nav-link">Journal</a>
+      <a href="{% url 'store:contact' %}" class="mobile-nav-link">Contact</a>
+      <a href="{% url 'store:cart_detail' %}" class="mobile-nav-link">Shopping Bag ({{ cart_item_count }})</a>
+      {% if user.is_authenticated %}
+        <a href="{% url 'store:logout' %}" class="mobile-nav-link">Sign Out</a>
+      {% else %}
+        <a href="{% url 'store:login' %}" class="mobile-nav-link">Member Sign In</a>
+      {% endif %}
+    </div>
+    <div class="mobile-drawer-footer">
+      <p class="uppercase-track text-cyan">A Deeper Kind of Beauty</p>
+      <p style="font-size: 0.8rem; color: var(--off-white); opacity: 0.7; margin-top: 0.5rem;">Demi-fine jewelry atelier © 2026</p>
+    </div>
+  </aside>
+
+  <!-- Global Search Modal Overlay -->
+  <div class="search-modal-overlay" role="dialog" aria-modal="true">
+    <button class="search-modal-close" aria-label="Close search">&times;</button>
+    <div class="search-modal-box">
+      <span class="section-eyebrow">Search Cyan Archive</span>
+      <form action="{% url 'store:search' %}" method="GET">
+        <input type="text" name="q" class="search-modal-input" placeholder="Type piece, stone, or keyword..." autocomplete="off">
+        <p style="margin-top: 1rem; font-size: 0.85rem; color: var(--off-white); opacity: 0.8;">
+          Suggested: <a href="{% url 'store:search' %}?q=sapphire" class="text-cyan">Teal Sapphire</a> · <a href="{% url 'store:search' %}?q=vermeil" class="text-cyan">18K Vermeil</a> · <a href="{% url 'store:search' %}?q=signet" class="text-cyan">Signet</a> · <a href="{% url 'store:search' %}?q=pearl" class="text-cyan">Baroque Pearl</a>
+        </p>
+      </form>
+    </div>
+  </div>
+
+  <!-- Django Notification Messages -->
+  {% if messages %}
+    <div class="django-messages-wrap">
+      {% for message in messages %}
+        <div class="django-message">
+          <span>{{ message }}</span>
+          <button style="background:none; border:none; color:var(--cyan); cursor:pointer; font-size:1.1rem;" onclick="this.parentElement.remove();">&times;</button>
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  <!-- Main Content Block -->
+  <main id="main-content">
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- Global Luxury Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <!-- Col 1: Exact Brand Wordmark in Cormorant Garamond -->
+        <div>
+          <div class="footer-logo">cyan</div>
+          <p class="footer-brand-text">
+            Demi-fine jewelry created in thoughtful counterpoint to fleeting trends. Sculpted in recycled precious metals and conscious minerals.
+          </p>
+          <p class="uppercase-track text-cyan" style="margin-top: 1.5rem;">
+            A Deeper Kind of Beauty
+          </p>
+        </div>
+
+        <!-- Col 2: The Collections -->
+        <div>
+          <h4 class="footer-col-title">Collections</h4>
+          <ul class="footer-links">
+            <li><a href="{% url 'store:shop_by_category' 'rings' %}" class="footer-link">Rings & Signets</a></li>
+            <li><a href="{% url 'store:shop_by_category' 'necklaces' %}" class="footer-link">Necklaces & Pendants</a></li>
+            <li><a href="{% url 'store:shop_by_category' 'earrings' %}" class="footer-link">Earrings & Drops</a></li>
+            <li><a href="{% url 'store:shop_by_category' 'bracelets' %}" class="footer-link">Bracelets & Cuffs</a></li>
+            <li><a href="{% url 'store:shop_by_category' 'signature' %}" class="footer-link">Signature Archive</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 3: Editorial & Care -->
+        <div>
+          <h4 class="footer-col-title">Atelier</h4>
+          <ul class="footer-links">
+            <li><a href="{% url 'store:about' %}" class="footer-link">Our Philosophy</a></li>
+            <li><a href="{% url 'store:journal' %}" class="footer-link">Editorial Journal</a></li>
+            <li><a href="{% url 'store:contact' %}" class="footer-link">Concierge & Bespoke</a></li>
+            <li><a href="{% url 'store:about' %}#sustainability" class="footer-link">Ethical Sourcing</a></li>
+            <li><a href="{% url 'store:about' %}#care" class="footer-link">Jewelry Care Guide</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 4: Newsletter / Private Circle -->
+        <div>
+          <h4 class="footer-col-title">The Cyan Circle</h4>
+          <p style="font-size: 0.85rem; color: var(--off-white); opacity: 0.8; line-height: 1.6;">
+            Receive invitations to private numbered capsules and intimate journal essays.
+          </p>
+          <form class="footer-newsletter-form" onsubmit="event.preventDefault(); showToast('Welcome to the Cyan Circle.'); this.reset();">
+            <input type="email" placeholder="Your email address" class="footer-newsletter-input" required>
+            <button type="submit" class="footer-newsletter-btn">Join</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Bottom Bar -->
+      <div class="footer-bottom">
+        <div>&copy; 2026 CYAN JEWELRY ATELIER. ALL RIGHTS RESERVED.</div>
+        <div style="display: flex; gap: 2rem;">
+          <a href="{% url 'store:about' %}">PRIVACY POLICY</a>
+          <a href="{% url 'store:about' %}">TERMS OF PATRONAGE</a>
+          <a href="{% url 'store:contact' %}">ACCESSIBILITY</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-notification" id="app-toast">
+    <span class="toast-dot"></span>
+    <span class="toast-text"></span>
+  </div>
+
+  <!-- JavaScript -->
+  <script src="{% static 'js/main.js' %}"></script>
+  <script src="{% static 'js/butterfly.js' %}?v=slow_unison_v5"></script>
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

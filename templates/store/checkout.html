@@ -1,0 +1,139 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Checkout · Cyan Demi-Fine Jewelry{% endblock %}
+
+{% block content %}
+<div class="section-spacing" style="padding-top: 8.5rem;">
+  <div class="container-narrow">
+    
+    <div class="section-header" style="border-bottom: 1px solid var(--purple); padding-bottom: 2rem; margin-bottom: 3.5rem;">
+      <span class="section-eyebrow">Direct Atelier Patronage</span>
+      <h1 class="section-title">Order Finalization</h1>
+    </div>
+
+    <form method="POST" action="{% url 'store:checkout' %}">
+      {% csrf_token %}
+
+      <div style="display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 4rem; align-items: start;">
+        
+        <!-- Left Column: Shipping & Client Information -->
+        <div>
+          <h2 style="font-size: 1.6rem; margin-bottom: 1.5rem; color: var(--white);">1. Shipping Address</h2>
+          
+          <div class="form-group">
+            <label class="form-label">Recipient Full Name</label>
+            {{ form.name }}
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="form-label">Email for Tracking</label>
+              {{ form.email }}
+            </div>
+            <div class="form-group">
+              <label class="form-label">Contact Phone</label>
+              {{ form.phone }}
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Street Address & Suite / Apt</label>
+            {{ form.address }}
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="form-label">City</label>
+              {{ form.city }}
+            </div>
+            <div class="form-group">
+              <label class="form-label">State / Province</label>
+              {{ form.state }}
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label class="form-label">Postal / ZIP Code</label>
+              {{ form.zip }}
+            </div>
+            <div class="form-group">
+              <label class="form-label">Country</label>
+              {{ form.country }}
+            </div>
+          </div>
+
+          <!-- Payment Details -->
+          <h2 style="font-size: 1.6rem; margin-top: 3rem; margin-bottom: 1.5rem; color: var(--white);">2. Payment Method</h2>
+          
+          <div style="background-color: #0d0d0d; border: 1px solid var(--purple); padding: 1.5rem; margin-bottom: 1.5rem;">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem;">
+              <span style="font-size: 0.85rem; font-weight: 500; color: var(--white);">Direct Credit / Debit / Apple Pay</span>
+              <span class="text-cyan" style="font-size: 0.75rem;">256-Bit Encrypted</span>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Card Number</label>
+              <input type="text" class="form-input" placeholder="•••• •••• •••• 4242" value="•••• •••• •••• 8820">
+            </div>
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label class="form-label">Expiry MM / YY</label>
+                <input type="text" class="form-input" placeholder="MM/YY" value="08/29">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Security CVC</label>
+                <input type="text" class="form-input" placeholder="CVC" value="348">
+              </div>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-primary" style="width: 100%; padding: 1.15rem; font-size: 0.85rem;">
+            CONFIRM & PLACE ORDER · ${{ grand_total }}
+          </button>
+        </div>
+
+        <!-- Right Column: Order Review Sidebar -->
+        <div style="background-color: #0d0d0d; border: 1px solid var(--purple); padding: 2rem;">
+          <h3 style="font-size: 1.35rem; margin-bottom: 1.5rem; border-bottom: 1px solid var(--purple); padding-bottom: 0.75rem; color: var(--white);">
+            Order Pieces ({{ items.count }})
+          </h3>
+
+          <div style="display: flex; flex-direction: column; gap: 1.25rem; margin-bottom: 2rem;">
+            {% for item in items %}
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: 1rem;">
+                <div>
+                  <h4 class="product-name" style="font-size: 1rem; margin-bottom: 0.2rem; color: var(--white);">{{ item.product.name }}</h4>
+                  <p style="font-size: 0.75rem; color: var(--off-white); opacity: 0.75;">Qty: {{ item.quantity }} · ${{ item.product.current_price }}</p>
+                </div>
+                <span class="text-cyan" style="font-size: 0.95rem; font-weight: 600;">${{ item.get_cost }}</span>
+              </div>
+            {% endfor %}
+          </div>
+
+          <div style="border-top: 1px solid var(--purple); padding-top: 1.25rem;">
+            <div class="summary-row">
+              <span>Subtotal</span>
+              <span>${{ subtotal }}</span>
+            </div>
+            <div class="summary-row">
+              <span>Shipping</span>
+              <span>{% if shipping == 0 %}Complimentary{% else %}${{ shipping }}{% endif %}</span>
+            </div>
+            <div class="summary-row total">
+              <span>Total</span>
+              <span class="text-cyan">${{ grand_total }}</span>
+            </div>
+          </div>
+
+          <div style="margin-top: 2rem; padding: 1rem; background-color: rgba(59, 10, 107, 0.35); border: 1px solid var(--purple); font-size: 0.75rem; color: var(--off-white); opacity: 0.85; line-height: 1.5;">
+            Every piece is inspected by our master smith, secured in anti-tarnish micro-suede, and dispatched with tamper-evident wax seals.
+          </div>
+        </div>
+
+      </div>
+    </form>
+
+  </div>
+</div>
+{% endblock %}

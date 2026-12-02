@@ -1,0 +1,399 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}cyan · A Deeper Kind of Beauty · Demi-Fine Jewelry{% endblock %}
+
+{% block content %}
+<!-- ─── PAGE 1: HERO VIEW ─── -->
+<section class="hero-section" id="hero-section">
+      <!-- REAL PHOTO BACKGROUND — the girl's face & flowers -->
+      <div class="hero-photo-bg">
+        <img src="{% static 'images/hero-bg.jpg' %}" alt="cyan — A Deeper Kind of Beauty" />
+      </div>
+
+      <!-- Multi-layer overlay: dark left fade + purple glow + cyan accent -->
+      <div class="hero-overlay-dark"></div>
+      <div class="hero-overlay-purple"></div>
+      <div class="hero-overlay-bottom"></div>
+
+      <!-- Top-left small tag -->
+      <div class="hero-top-tag">
+        <span>A SPACE FOR</span>
+        <span>BOLDER PORTRAITS</span>
+      </div>
+
+      <!-- RIGHT side vertical labels -->
+      <div class="hero-right-meta">
+        <span class="hero-right-text">IDEAS</span>
+        <span class="hero-right-text">FERTILE</span>
+        <span class="hero-right-text">PLACES</span>
+        <span class="hero-right-text">BEAUTY</span>
+      </div>
+
+      <!-- MAIN HEADLINE -->
+      <div class="hero-content">
+        <span class="hero-sparkle">✦</span>
+        <h1 class="hero-headline">
+          <span class="hl-line-1">A Deeper</span>
+          <span class="hl-line-2"><em class="hl-accent">Kind</em> of</span>
+          <span class="hl-line-3">Beauty</span>
+        </h1>
+        <p class="hero-body-text">
+          ART, IDEAS AND PLACES<br>
+          THAT REVEAL MORE THAN<br>
+          WHAT MEETS THE EYE
+        </p>
+        <a href="{% url 'store:shop' %}" class="btn-explore">
+          EXPLORE <span class="btn-explore-arrow">&rarr;</span>
+        </a>
+      </div>
+
+      <!-- Bottom-right: small image preview -->
+      <div class="hero-thumb-preview">
+        <img src="{% static 'images/hero-bg.jpg' %}" alt="Preview" />
+        <div class="hero-thumb-dots">
+          <span class="thumb-dot active"></span>
+          <span class="thumb-dot"></span>
+          <span class="thumb-dot"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── PAGE 2: PENDANT MASTERPIECE SHOWCASE ─── -->
+    <section class="pendant-showcase-section" id="pendant-showcase-section" aria-label="Top Pick Reveal">
+      <div class="continuous-ambient-backdrop">
+        <div class="ambient-nebula-purple"></div>
+        <div class="ambient-nebula-cyan"></div>
+        <div class="ambient-bokeh-mist"></div>
+      </div>
+
+      <div class="pendant-reveal" id="pendant-reveal">
+        <div class="pendant-ambient-halo"></div>
+
+        <div class="pendant-content">
+          {% if top_pick %}
+          <!-- Editorial Eyebrow -->
+          <div class="top-pick-badge">
+            <span class="top-pick-star">✦</span>
+            <span>ATELIER ARCHIVE · CROWN MASTERPIECE</span>
+            <span class="top-pick-star">✦</span>
+          </div>
+
+          <!-- The Pendant Showcase — black neck stand with pearl necklace -->
+          <div class="pendant-img-wrap" id="pendant-img-wrap">
+            <div class="pendant-celestial-orbit"></div>
+            <img src="{% static 'images/top-pick-pendant.jpg' %}" alt="{{ top_pick.name }}" class="pendant-product-img" id="pendant-img" />
+            
+            <!-- Exact landing point on TOP OF THE BLACK NECK STAND -->
+            <div id="butterfly-land-target" class="butterfly-land-target"></div>
+          </div>
+
+          <!-- Product Details -->
+          <div class="pendant-info" id="pendant-info">
+            <p class="pendant-eyebrow">{{ top_pick.material|default:"18K ROSE GOLD VERMEIL · NATURAL FRESHWATER PEARLS" }}</p>
+            <h2 class="pendant-title">{{ top_pick.name }}</h2>
+            <p class="pendant-desc">
+              Sculpted with luminous baroque pearls gathered into a celestial sunburst, suspended upon a delicate station chain. Designed to catch nocturnal light with quiet, breathtaking majesty.
+            </p>
+            <div class="pendant-price-row">
+              <span class="pendant-price">${{ top_pick.current_price }}</span>
+              {% if top_pick.is_on_sale %}
+                <span class="pendant-price-old">${{ top_pick.price }}</span>
+              {% endif %}
+            </div>
+            <div class="pendant-actions">
+              <button class="btn-primary js-add-to-cart pendant-cart-btn" data-product-id="{{ top_pick.id }}">
+                ACQUIRE PIECE · ${{ top_pick.current_price }}
+              </button>
+              <a href="{{ top_pick.get_absolute_url }}" class="btn-secondary pendant-view-btn">
+                VIEW ATELIER DETAILS &rarr;
+              </a>
+            </div>
+          </div>
+
+          {% else %}
+          <div class="pendant-info">
+            <p class="pendant-eyebrow">Haute Demi-Fine</p>
+            <h2 class="pendant-title">The Cyan Solar Pearl Pendant</h2>
+            <p class="pendant-desc">Hand-set natural pearls in sculptural gold vermeil.</p>
+          </div>
+          {% endif %}
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── UNIFIED 3D REALISTIC BUTTERFLY SYSTEM ─── -->
+    <div id="butterfly-3d" class="butterfly-3d-root" aria-hidden="true">
+      <div class="butterfly-rig" id="butterfly-rig">
+        <!-- Left Wing Hinge -->
+        <div class="wing-bracket wing-bracket-left" id="wing-bracket-left">
+          <div class="wing-surface wing-surface-left" id="wing-surface-left">
+            <img src="{% static 'images/wing-left.png' %}" class="wing-texture" alt="" />
+          </div>
+        </div>
+
+        <!-- Central Anatomical Body -->
+        <div class="butterfly-center-body" id="butterfly-body">
+          <img src="{% static 'images/butterfly-body.png' %}" class="body-texture" alt="" />
+          <div class="body-aurora"></div>
+        </div>
+
+        <!-- Right Wing Hinge -->
+        <div class="wing-bracket wing-bracket-right" id="wing-bracket-right">
+          <div class="wing-surface wing-surface-right" id="wing-surface-right">
+            <img src="{% static 'images/wing-right.png' %}" class="wing-texture" alt="" />
+          </div>
+        </div>
+      </div>
+    </div>
+
+<!-- ==========================================================================
+     BELOW HERO - 3 COLUMN EDITORIAL CARDS
+     Background: #050505
+     Number labels in #3B0A6B
+     Section titles in white
+     Divider lines in #3B0A6B
+     ========================================================================== -->
+<section class="editorial-strip">
+  <div class="editorial-grid">
+    <!-- Card 01 -->
+    <div class="editorial-card">
+      <div>
+        <span class="editorial-card-num">01 | Curated Stories</span>
+        <h3 class="editorial-card-title">Tactile Heirlooms</h3>
+        <p class="editorial-card-subtitle">
+          Sculpted silhouettes forged to echo bodily contours. Everyday talismans destined to gather memories, light, and personal patina across generations.
+        </p>
+      </div>
+      <a href="{% url 'store:shop' %}" class="editorial-card-link">
+        Discover Pieces &rarr;
+      </a>
+    </div>
+
+    <!-- Card 02 -->
+    <div class="editorial-card">
+      <div>
+        <span class="editorial-card-num">02 | Creative Perspectives</span>
+        <h3 class="editorial-card-title">Molten Topography</h3>
+        <p class="editorial-card-subtitle">
+          Unconstrained by commercial symmetry. Lost-wax casting captures the violent serenity of tidal waves, cooled magma, and untreated Australian minerals.
+        </p>
+      </div>
+      <a href="{% url 'store:journal' %}" class="editorial-card-link">
+        Read Dialogues &rarr;
+      </a>
+    </div>
+
+    <!-- Card 03 -->
+    <div class="editorial-card">
+      <div>
+        <span class="editorial-card-num">03 | A More Mindful Tomorrow</span>
+        <h3 class="editorial-card-title">Conscious Metallurgy</h3>
+        <p class="editorial-card-subtitle">
+          100% certified recycled sterling silver, heavy 3.0-micron gold vermeil, and responsibly panned teal sapphires sourced with strict zero-chemical ethics.
+        </p>
+      </div>
+      <a href="{% url 'store:about' %}" class="editorial-card-link">
+        Our Traceability &rarr;
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     FEATURED PRODUCTS SECTION (4-Column Dark Grid)
+     Background: #0d0d0d
+     Hover border: #00E5FF
+     Price in #00E5FF
+     Add to Cart button: #3B0A6B bg, #00E5FF text
+     ========================================================================== -->
+<section class="section-spacing">
+  <div class="container">
+    <div class="section-header" style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 1.5rem;">
+      <div>
+        <span class="section-eyebrow">The Demi-Fine Selection</span>
+        <h2 class="section-title">Signature Creations</h2>
+        <p class="section-subtitle">
+          Intimately weighted pieces designed for solitary quietude or maximalist layering.
+        </p>
+      </div>
+      <div>
+        <a href="{% url 'store:shop' %}" class="btn-secondary" style="font-size: 0.72rem;">
+          VIEW FULL ARCHIVE ({{ featured_products.count }}) &rarr;
+        </a>
+      </div>
+    </div>
+
+    <!-- 4-Column Product Grid -->
+    <div class="product-grid">
+      {% for product in featured_products %}
+        <div class="product-card">
+          <!-- Card Media -->
+          <div class="product-card-media">
+            {% if product.image %}
+              <img src="{{ product.image.url }}" alt="{{ product.name }}" loading="lazy">
+            {% else %}
+              <img src="{% static 'images/placeholder/the-sovereign-signet-ring.svg' %}" alt="{{ product.name }}">
+            {% endif %}
+
+            <!-- Badges -->
+            <div class="product-badge-group">
+              {% if product.is_on_sale %}
+                <span class="badge-tag badge-sale">-{{ product.discount_percent }}% SALE</span>
+              {% endif %}
+              {% if product.is_new %}
+                <span class="badge-tag badge-new">NEW</span>
+              {% endif %}
+            </div>
+
+            <!-- Quick Add to Cart Overlay (#3B0A6B background, #00E5FF text) -->
+            <div class="product-quick-add">
+              <button type="button" class="quick-add-btn js-add-to-cart" data-product-id="{{ product.id }}">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <line x1="12" y1="5" x2="12" y2="19"></line>
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+                ADD TO CART · ${{ product.current_price }}
+              </button>
+            </div>
+          </div>
+
+          <!-- Card Content Info -->
+          <div class="product-card-info">
+            <div>
+              <p class="product-card-material">{{ product.material|default:product.category.name }}</p>
+              <h3 class="product-card-title product-name">
+                <a href="{{ product.get_absolute_url }}">{{ product.name }}</a>
+              </h3>
+            </div>
+            
+            <div class="product-card-price-row">
+              <span class="product-price-current">${{ product.current_price }}</span>
+              {% if product.is_on_sale %}
+                <span class="product-price-old">${{ product.price }}</span>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+      {% empty %}
+        <p style="color: var(--off-white);">No products currently available.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     FEATURED COLLECTION BANNER (Signature Haute Edition)
+     linear-gradient(135deg, #050505 0%, #3B0A6B 50%, #050505 100%)
+     ========================================================================== -->
+<section class="signature-banner-section">
+  <div class="container">
+    <div class="signature-banner-grid">
+      <div class="signature-banner-content">
+        <span class="section-eyebrow">Haute Demi-Fine Series</span>
+        <h2 class="section-title" style="font-size: clamp(2.5rem, 4.5vw, 4rem); margin-bottom: 1.5rem;">
+          The Cyan Monolith Capsule
+        </h2>
+        <p style="font-size: 1rem; color: var(--off-white); opacity: 0.85; line-height: 1.8; margin-bottom: 2.5rem; max-width: 520px;">
+          Inspired by cosmic topography and mineral tension. Each piece in this limited series features electric cyan gems set against hand-burnished deep purple patinas that refract low light with sculptural majesty.
+        </p>
+        <div style="display: flex; gap: 1.5rem; align-items: center; flex-wrap: wrap;">
+          <a href="{% url 'store:shop_by_category' 'signature' %}" class="btn-primary">
+            EXPLORE THE CAPSULE
+          </a>
+          <a href="{% url 'store:product_detail' 'the-cyan-monolith-articulated-choker' %}" class="btn-editorial">
+            VIEW MONOLITH CHOKER &rarr;
+          </a>
+        </div>
+      </div>
+
+      <div class="signature-banner-art">
+        <img src="{% static 'images/placeholder/the-cyan-monolith-articulated-choker.svg' %}" alt="Haute Cyan Silhouette" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     CATEGORY HIGHLIGHT SECTION
+     ========================================================================== -->
+<section class="section-spacing" style="border-bottom: 1px solid var(--border-purple);">
+  <div class="container">
+    <div class="section-header text-center" style="text-align: center; max-width: 650px; margin-left: auto; margin-right: auto;">
+      <span class="section-eyebrow">Atelier Portfolios</span>
+      <h2 class="section-title">Explore by Form</h2>
+      <p class="section-subtitle" style="margin-left: auto; margin-right: auto;">
+        From monumental knuckle signets to featherweight ear drops, navigate through our metallurgical disciplines.
+      </p>
+    </div>
+
+    <div class="product-grid" style="grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));">
+      {% for cat in categories %}
+        <a href="{{ cat.get_absolute_url }}" class="product-card" style="text-align: center; padding: 2.5rem 1.5rem;">
+          <div style="width: 80px; height: 80px; margin: 0 auto 1.5rem; border-radius: 50%; background: rgba(59, 10, 107, 0.45); display: flex; align-items: center; justify-content: center; border: 1px solid var(--cyan); box-shadow: 0 0 14px var(--cyan-glow);">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="var(--cyan)" stroke-width="1.8">
+              <circle cx="12" cy="12" r="9"></circle>
+              <polygon points="12,7 16,12 12,17 8,12"></polygon>
+            </svg>
+          </div>
+          <h3 class="product-name" style="font-size: 1.45rem; margin-bottom: 0.5rem;">{{ cat.name }}</h3>
+          <p style="font-size: 0.8rem; color: var(--off-white); opacity: 0.7; line-height: 1.5;">{{ cat.description|truncatewords:8 }}</p>
+          <span class="uppercase-track text-cyan" style="display: block; margin-top: 1.25rem;">View Archive &rarr;</span>
+        </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     EDITORIAL JOURNAL / BLOG TEASER SECTION
+     ========================================================================== -->
+<section class="section-spacing">
+  <div class="container">
+    <div class="section-header" style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 1.5rem;">
+      <div>
+        <span class="section-eyebrow">The Cyan Journal</span>
+        <h2 class="section-title">Cultural Dialogues</h2>
+        <p class="section-subtitle">
+          Intimate reflections on art, material consciousness, and the modern jewelry landscape.
+        </p>
+      </div>
+      <div>
+        <a href="{% url 'store:journal' %}" class="btn-secondary" style="font-size: 0.72rem;">
+          ALL JOURNAL ESSAYS &rarr;
+        </a>
+      </div>
+    </div>
+
+    <div class="journal-teaser-grid">
+      {% for post in journal_posts %}
+        <article class="journal-card">
+          <a href="{% url 'store:journal_detail' post.slug %}" class="journal-card-media">
+            {% if post.image %}
+              <img src="{{ post.image.url }}" alt="{{ post.title }}" loading="lazy">
+            {% else %}
+              <img src="{% static 'images/editorial-01.svg' %}" alt="{{ post.title }}">
+            {% endif %}
+          </a>
+          <div class="journal-card-meta">
+            <span>{{ post.category }}</span>
+            <span>·</span>
+            <span>{{ post.read_time }}</span>
+          </div>
+          <h3 class="journal-card-title">
+            <a href="{% url 'store:journal_detail' post.slug %}">{{ post.title }}</a>
+          </h3>
+          <p class="journal-card-excerpt">
+            {{ post.excerpt|truncatewords:24 }}
+          </p>
+          <a href="{% url 'store:journal_detail' post.slug %}" class="journal-card-readmore">
+            Read Reflection &rarr;
+          </a>
+        </article>
+      {% empty %}
+        <p style="color: var(--off-white);">No journal entries currently available.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}The Cyan Journal · Editorial Dialogues & Perspectives{% endblock %}
+
+{% block content %}
+<div class="section-spacing" style="padding-top: 8.5rem;">
+  <div class="container">
+    
+    <div class="section-header" style="border-bottom: 1px solid var(--purple); padding-bottom: 2.5rem; margin-bottom: 4rem;">
+      <span class="section-eyebrow">The Editorial Archive</span>
+      <h1 class="section-title">Cyan Journal</h1>
+      <p class="section-subtitle">
+        Conversations on slow design, ethical mineralogy, tactile craft, and the shifting culture of luxury.
+      </p>
+    </div>
+
+    <!-- Journal Posts Grid -->
+    <div class="journal-teaser-grid" style="grid-template-columns: repeat(3, 1fr); gap: 3.5rem;">
+      {% for post in posts %}
+        <article class="journal-card" style="border: 1px solid var(--purple); background-color: #0d0d0d; padding: 2rem;">
+          <a href="{% url 'store:journal_detail' post.slug %}" class="journal-card-media" style="margin-bottom: 1.5rem;">
+            {% if post.image %}
+              <img src="{{ post.image.url }}" alt="{{ post.title }}">
+            {% else %}
+              <img src="{% static 'images/editorial-01.svg' %}" alt="{{ post.title }}">
+            {% endif %}
+          </a>
+
+          <div class="journal-card-meta">
+            <span>{{ post.category|upper }}</span>
+            <span>·</span>
+            <span>{{ post.read_time }}</span>
+          </div>
+
+          <h2 class="journal-card-title" style="font-size: 1.6rem;">
+            <a href="{% url 'store:journal_detail' post.slug %}">{{ post.title }}</a>
+          </h2>
+
+          <p class="journal-card-excerpt" style="margin-bottom: 2rem;">
+            {{ post.excerpt|truncatewords:28 }}
+          </p>
+
+          <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--purple); padding-top: 1.25rem;">
+            <span style="font-size: 0.72rem; color: var(--off-white); opacity: 0.7;">{{ post.published_at|date:"M j, Y" }}</span>
+            <a href="{% url 'store:journal_detail' post.slug %}" class="journal-card-readmore">
+              Read Essay &rarr;
+            </a>
+          </div>
+        </article>
+      {% empty %}
+        <p style="color: var(--off-white); opacity: 0.7;">No journal essays currently published.</p>
+      {% endfor %}
+    </div>
+
+  </div>
+</div>
+{% endblock %}

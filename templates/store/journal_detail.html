@@ -1,0 +1,93 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ post.title }} · The Cyan Journal{% endblock %}
+
+{% block content %}
+<div class="section-spacing" style="padding-top: 8.5rem;">
+  <div class="container-narrow">
+    
+    <!-- Back to Journal -->
+    <div style="margin-bottom: 2.5rem;">
+      <a href="{% url 'store:journal' %}" class="btn-editorial" style="font-size: 0.72rem;">
+        &larr; BACK TO JOURNAL ARCHIVE
+      </a>
+    </div>
+
+    <!-- Article Header -->
+    <header style="margin-bottom: 3.5rem;">
+      <div class="journal-card-meta" style="margin-bottom: 1rem;">
+        <span>{{ post.category|upper }}</span>
+        <span>·</span>
+        <span>{{ post.read_time }}</span>
+        <span>·</span>
+        <span>{{ post.published_at|date:"F j, Y" }}</span>
+      </div>
+
+      <h1 class="section-title" style="font-size: clamp(2.5rem, 4.5vw, 4rem); line-height: 1.1; margin-bottom: 1.5rem;">
+        {{ post.title }}
+      </h1>
+
+      {% if post.subtitle %}
+        <p style="font-family: var(--font-brand); font-size: 1.35rem; color: var(--cyan); font-style: italic; line-height: 1.5; margin-bottom: 2rem;">
+          {{ post.subtitle }}
+        </p>
+      {% endif %}
+
+      <div style="display: flex; align-items: center; gap: 1rem; border-top: 1px solid var(--purple); border-bottom: 1px solid var(--purple); padding: 1rem 0;">
+        <span class="uppercase-track text-cyan">Words by {{ post.author }}</span>
+      </div>
+    </header>
+
+    <!-- Lead Visual Image -->
+    <div style="width: 100%; aspect-ratio: 16 / 9; background-color: #0d0d0d; border: 1px solid var(--purple); overflow: hidden; margin-bottom: 4rem;">
+      {% if post.image %}
+        <img src="{{ post.image.url }}" alt="{{ post.title }}" style="width: 100%; height: 100%; object-fit: cover;">
+      {% else %}
+        <img src="{% static 'images/editorial-01.svg' %}" alt="{{ post.title }}">
+      {% endif %}
+    </div>
+
+    <!-- Article Content -->
+    <article style="font-size: 1.05rem; line-height: 1.9; color: var(--white); font-weight: 300;">
+      {{ post.content|linebreaks }}
+    </article>
+
+    <!-- Post Footer / Share / Atelier Note -->
+    <div style="margin-top: 5rem; background-color: #0d0d0d; border: 1px solid var(--purple); padding: 2.5rem; box-shadow: 0 10px 30px rgba(0,0,0,0.7), 0 0 16px var(--cyan-glow);">
+      <span class="section-eyebrow">Atelier Publication</span>
+      <h3 style="font-size: 1.4rem; margin-bottom: 0.75rem;">Cyan Editorial Desk</h3>
+      <p style="font-size: 0.88rem; color: var(--off-white); opacity: 0.8; line-height: 1.6;">
+        Published in our seasonal journal discussing modern adornment, material integrity, and ethical design principles.
+      </p>
+      <div style="margin-top: 1.5rem;">
+        <a href="{% url 'store:shop' %}" class="btn-primary" style="font-size: 0.72rem;">EXPLORE COMPANION PIECES</a>
+      </div>
+    </div>
+
+    <!-- Related Reading -->
+    {% if related_posts %}
+      <div style="margin-top: 6rem;">
+        <span class="section-eyebrow">Further Dialogues</span>
+        <h2 style="font-size: 2rem; margin-bottom: 2.5rem;">Related Essays</h2>
+        
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem;">
+          {% for rel in related_posts %}
+            <div style="background-color: #0d0d0d; border: 1px solid var(--purple); padding: 2rem;">
+              <span class="journal-card-meta">{{ rel.category }} · {{ rel.read_time }}</span>
+              <h3 style="font-size: 1.35rem; margin-top: 0.5rem; margin-bottom: 0.75rem;">
+                <a href="{% url 'store:journal_detail' rel.slug %}">{{ rel.title }}</a>
+              </h3>
+              <p style="font-size: 0.82rem; color: var(--off-white); opacity: 0.75; line-height: 1.6; margin-bottom: 1.25rem;">
+                {{ rel.excerpt|truncatewords:18 }}
+              </p>
+              <a href="{% url 'store:journal_detail' rel.slug %}" class="journal-card-readmore">Read &rarr;</a>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    {% endif %}
+
+  </div>
+</div>
+{% endblock %}

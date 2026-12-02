@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Order Confirmed #{{ order.order_number }} · Cyan{% endblock %}
+
+{% block content %}
+<div class="section-spacing" style="padding-top: 8.5rem;">
+  <div class="container-narrow">
+    
+    <div style="background-color: #0d0d0d; border: 1px solid var(--purple); padding: 4rem 3.5rem; text-align: center; margin-bottom: 3.5rem; box-shadow: 0 10px 40px rgba(0,0,0,0.8), 0 0 25px var(--cyan-glow);">
+      <div style="width: 60px; height: 60px; border-radius: 50%; background: var(--purple); border: 1px solid var(--cyan); display: flex; align-items: center; justify-content: center; margin: 0 auto 2rem; box-shadow: 0 0 16px var(--cyan-glow);">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--cyan)" stroke-width="2.2">
+          <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+      </div>
+
+      <span class="section-eyebrow">Patronage Confirmed</span>
+      <h1 class="section-title" style="margin-bottom: 1rem;">Thank you, {{ order.name }}</h1>
+      <p style="font-size: 1.25rem; color: var(--cyan); font-family: var(--font-brand); margin-bottom: 1.5rem; letter-spacing: 0.05em;">
+        Order Reference: {{ order.order_number }}
+      </p>
+      <p style="max-width: 580px; margin: 0 auto 2.5rem; color: var(--off-white); opacity: 0.85; font-size: 0.95rem; line-height: 1.7;">
+        Your selection has been received at our atelier. We have dispatched a formal confirmation to <strong style="color: var(--white);">{{ order.email }}</strong>. Each creation will be meticulously hand-finished and inspected before discreet courier dispatch.
+      </p>
+
+      <a href="{% url 'store:shop' %}" class="btn-primary">
+        RETURN TO ARCHIVE
+      </a>
+    </div>
+
+    <!-- Order Summary Details -->
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; background-color: #0d0d0d; border: 1px solid var(--purple); padding: 3rem;">
+      
+      <!-- Shipping Destination -->
+      <div>
+        <h3 style="font-size: 1.25rem; font-family: var(--font-brand); margin-bottom: 1.25rem; color: var(--white); border-bottom: 1px solid var(--purple); padding-bottom: 0.5rem;">
+          Dispatch Destination
+        </h3>
+        <p style="color: var(--white); font-size: 0.95rem; line-height: 1.6;">
+          {{ order.name }}<br>
+          {{ order.address }}<br>
+          {{ order.city }}, {{ order.state }} {{ order.zip }}<br>
+          {{ order.country }}
+        </p>
+        <p style="margin-top: 1rem; font-size: 0.85rem; color: var(--off-white); opacity: 0.75;">
+          Contact: {{ order.phone|default:order.email }}
+        </p>
+        <div style="margin-top: 1.5rem;">
+          <span class="badge-tag badge-sale" style="display: inline-block;">Status: {{ order.get_status_display|upper }}</span>
+        </div>
+      </div>
+
+      <!-- Itemized Ledger -->
+      <div>
+        <h3 style="font-size: 1.25rem; font-family: var(--font-brand); margin-bottom: 1.25rem; color: var(--white); border-bottom: 1px solid var(--purple); padding-bottom: 0.5rem;">
+          Acquired Heirlooms
+        </h3>
+        <div style="display: flex; flex-direction: column; gap: 1rem; margin-bottom: 1.5rem;">
+          {% for item in items %}
+            <div style="display: flex; justify-content: space-between; font-size: 0.9rem;">
+              <span class="product-name" style="font-size: 1.05rem; color: var(--white);">{{ item.quantity }} &times; {{ item.product_name }}</span>
+              <span class="text-cyan" style="font-weight: 600;">${{ item.get_cost }}</span>
+            </div>
+          {% endfor %}
+        </div>
+
+        <div style="border-top: 1px solid var(--purple); padding-top: 1rem;">
+          <div class="summary-row total" style="margin-top: 0; padding-top: 0; border: none;">
+            <span>Grand Total</span>
+            <span class="text-cyan">${{ order.total }}</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+{% endblock %}
